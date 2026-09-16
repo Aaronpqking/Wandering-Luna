@@ -1,4 +1,4 @@
-import { schedulerUrl, bookingCopy } from '../lib/acuity.ts';
+import { bookingConfig, schedulerUrl, bookingCopy } from '../lib/acuity.ts';
 import assert from 'node:assert/strict';
 import { stat } from 'node:fs/promises';
 import { secondaryMetadata, secondaryContent } from '../lib/secondary-content.ts';
@@ -8,7 +8,7 @@ import { SITE_URL } from '../lib/site-config.ts';
 const sameUrl = (actual, expected) => actual && new URL(actual).href === new URL(expected).href;
 const server = process.env.TEST_BASE_URL || 'http://localhost:3000';
 const pairs = [
-  ['/en', '/es'], ['/en/schedule', '/es/horario'],
+  ['/en', '/es'], ['/en/schedule', '/es/horario'], ['/en/online-classes', '/es/clases-en-linea'],
   ['/en/gatherings', '/es/encuentros'], ['/en/retreats', '/es/retiros'],
   ['/en/about', '/es/acerca'], ['/en/contact', '/es/contacto'], ['/en/locations', '/es/lugares'],
   ...['luquillo', 'palmas-del-mar', 'rio-grande', 'naguabo'].map((slug) => [`/en/locations/${slug}`, `/es/lugares/${slug}`]),
@@ -64,6 +64,15 @@ for (const pair of pairs) {
       if (semantic === 'contact' || semantic === 'gatherings') assert.ok(tags(html, 'a').some(tag => tag.href === 'https://www.instagram.com/wandering_luna_/'));
       if (semantic === 'retreats') assert.ok(tags(html, 'a').some(tag => tag.href === (locale === 'en' ? '/en/contact' : '/es/contacto')));
     }
+    if (semantic === 'online-classes') {
+      const url = bookingConfig['online-classes'].url;
+      const frames = tags(html, 'iframe');
+      assert.equal(frames.length, 0, path + ' online iframe waits for hydration');
+      if (url) assert.ok(tags(html, 'a').some(tag => tag.href === url), path + ' no-JS recovery link');
+      else assert.ok(html.includes(secondaryContent[locale].onlineClasses.comingTitle));
+      assert.equal(tags(html, 'details').length, 5);
+      assert.ok(tags(html, 'a').some(tag => tag.href === '#online-booking'));
+    }
     if (semantic.startsWith('locations/')) assert.ok(!html.includes('<dl'), path + ' no empty venue details');
     if (semantic === 'schedule') {
       const frames = tags(html, 'iframe');
@@ -98,7 +107,7 @@ for (const pair of pairs) {
 }
 
 for (const path of [
-  '/en/garbage', '/es/cualquier-cosa', '/en/locations/not-a-location', '/es/lugares/no-existe',
+  '/en/clases-en-linea', '/es/online-classes', '/en/online-classes/extra', '/es/clases-en-linea/extra', '/en/garbage', '/es/cualquier-cosa', '/en/locations/not-a-location', '/es/lugares/no-existe',
   '/en/events/test', '/es/eventos/test', '/en/gatherings/test', '/es/encuentros/test',
   '/en/retreats/test', '/es/retiros/test', '/en/schedule/extra', '/es/horario/extra',
   '/en/locations/luquillo/extra', '/es/lugares/luquillo/extra',

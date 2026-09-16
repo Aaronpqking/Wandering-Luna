@@ -12,19 +12,20 @@ import { social } from '../lib/site-config.ts';
 const require = createRequire(import.meta.url);
 // Render the actual component at each hook state using existing TypeScript/React.
 // No browser, network, test framework dependency or copied rendering logic.
-function render(status, locale, url = 'https://example.as.me/', scripts = []) {
+function render(status, locale, url = 'https://example.as.me/', scripts = [], bookingMode = 'general', hydrated = true) {
   const exports = {};
   const source = ts.transpileModule(readFileSync(new URL('../components/acuity-embed.tsx', import.meta.url), 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
   runInNewContext(source, { exports, require: name => {
-    if (name === 'react') return { useState: () => [status, () => {}], useEffect: () => {} };
+    if (name === 'react') return { useSyncExternalStore: () => hydrated, useRef: () => ({ current: null }), useState: () => [status, () => {}], useEffect: () => {} };
     if (name === 'next/script') return { default: props => { scripts.push(props); return null; } };
+    if (name === '@/lib/analytics') return { trackOnlineEvent: () => {} };
     if (name === '@/lib/acuity') return acuity;
     if (name === '@/lib/site-config') return { social };
     return require(name);
   }});
-  return renderToStaticMarkup(exports.AcuityEmbed({url,locale}));
+  return renderToStaticMarkup(exports.AcuityEmbed({url,locale,bookingMode}));
 }
 for (const locale of ['en','es']) {
   test(`${locale}: real official embed retains src, dimensions and one resize script`, () => {
@@ -57,3 +58,17 @@ for (const locale of ['en','es']) {
     assert.ok(!html.includes('sandbox='));
   });
 }
+
+for (const locale of ['en', 'es']) test(`${locale}: online iframe waits for hydration, retaining no-JS recovery`, () => {
+  const scripts = [];
+  const url = 'https://example.as.me/?calendarID=123';
+  const serverHtml = render('loading', locale, url, scripts, 'online-classes', false);
+  assert.ok(!serverHtml.includes('<iframe'));
+  assert.ok(serverHtml.includes(`href="${url}"`));
+  assert.equal(scripts.length, 0);
+  const html = render('loaded', locale, url, scripts, 'online-classes', true);
+  assert.match(html, /<iframe[^>]*loading="lazy"/);
+  assert.ok(html.includes(acuity.onlineBookingCopy[locale].frameTitle));
+  assert.equal(scripts.length, 1);
+  assert.ok(!html.includes(bookingCopy[locale].loading));
+});

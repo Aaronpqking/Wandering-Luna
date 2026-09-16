@@ -28,6 +28,17 @@ export function parseSchedulerUrl(value: string | undefined): string | null {
 }
 
 export const schedulerUrl = parseSchedulerUrl(process.env.NEXT_PUBLIC_ACUITY_SCHEDULER_URL);
+export const bookingConfig = {
+  general: { url: schedulerUrl },
+  'online-classes': { url: parseSchedulerUrl(process.env.NEXT_PUBLIC_ACUITY_ONLINE_CLASSES_URL) },
+} as const;
+export type BookingMode = keyof typeof bookingConfig;
+
+export const onlineBookingCopy = {
+  en: { title: 'Book a live online class', intro: 'Review the online session details, timezone and booking options before reserving.', frameTitle: 'Book a live online class with Nicole' },
+  es: { title: 'Reserva una clase en línea', intro: 'Revisa los detalles, la zona horaria y las opciones de reserva de la sesión en línea.', frameTitle: 'Reserva una clase en vivo y en línea con Nicole' },
+} as const;
+
 export const acuityEmbedScript = 'https://embed.acuityscheduling.com/js/embed.js';
 
 export const bookingCopy = {

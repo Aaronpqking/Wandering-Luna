@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { indexablePaths, isIndexablePath, locationSlugs, localizedPath, resolveRoute, alternatePath, supportedPaths } from '../lib/routes.ts';
 import { secondaryContent, secondaryMetadata, visibleVenueDetails } from '../lib/secondary-content.ts';
 
-const completed = ['schedule', 'gatherings', 'retreats', 'about', 'contact', 'locations', ...locationSlugs.map(slug => `locations/${slug}`)];
+const completed = ['online-classes', 'schedule', 'gatherings', 'retreats', 'about', 'contact', 'locations', ...locationSlugs.map(slug => `locations/${slug}`)];
 test('publication permits only completed semantic routes', () => {
   assert.deepEqual(indexablePaths, supportedPaths);
-  assert.equal(indexablePaths.length * 2 + 1, 23);
+  assert.equal(indexablePaths.length * 2 + 1, 25);
   for (const path of ['gatherings', 'retreats', 'about', 'contact']) {
     assert.ok(resolveRoute('en', [path]));
     assert.equal(isIndexablePath(path), true);

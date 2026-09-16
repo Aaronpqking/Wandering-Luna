@@ -22,12 +22,13 @@ npm run verify:routes
 
 ## V1 architecture and routing
 
-`lib/content.ts` owns homepage and navigation copy; `lib/secondary-content.ts` owns typed EN/ES secondary pages, optional venue details, CTAs and unique SEO content. `lib/routes.ts` is the authority for route translation, allowed routes, static generation, the language switcher and publication status. The sitemap contains 23 URLs: the neutral entry and all 11 valid destinations in each language. All current V1 pages are indexable, including Contact because it contains inquiry guidance and meaningful navigation as well as the confirmed Instagram channel. No dynamic event or retreat detail routes are published. `lib/seo.tsx` uses the same authority for canonical URLs, en/es/x-default alternates, OpenGraph, Twitter and Organization JSON-LD.
+`lib/content.ts` owns homepage and navigation copy; `lib/secondary-content.ts` owns typed EN/ES secondary pages, optional venue details, CTAs and unique SEO content. `lib/routes.ts` is the authority for route translation, allowed routes, static generation, the language switcher and publication status. The sitemap contains 25 URLs: the neutral entry and all 12 valid destinations in each language. All current V1 pages are indexable, including Contact because it contains inquiry guidance and meaningful navigation as well as the confirmed Instagram channel. No dynamic event or retreat detail routes are published. `lib/seo.tsx` uses the same authority for canonical URLs, en/es/x-default alternates, OpenGraph, Twitter and Organization JSON-LD.
 
 | English | Spanish |
 | --- | --- |
 | `/en` | `/es` |
 | `/en/schedule` | `/es/horario` |
+| `/en/online-classes` | `/es/clases-en-linea` |
 | `/en/gatherings` | `/es/encuentros` |
 | `/en/retreats` | `/es/retiros` |
 | `/en/about` | `/es/acerca` |
@@ -123,3 +124,33 @@ exact iframe src for the authorized Preview; the direct-open recovery link retai
 the same URL. The expired trial and legacy account configuration remain external
 transaction blockers. See [the current operating model](docs/acuity-operating-model.md)
 and [Stage 4.3 acceptance report](docs/stage4-3-report.md).
+
+
+### Live online classes
+
+Online Classes is a bilingual editorial offering at `/en/online-classes` and
+`/es/clases-en-linea`; `/online-classes` redirects to the English canonical page.
+Navigation, a homepage section and the footer lead to it. See
+[implementation and activation handoff](docs/online-classes-report.md).
+
+`NEXT_PUBLIC_ACUITY_ONLINE_CLASSES_URL` is the single online-booking configuration
+point in `lib/acuity.ts` (`bookingConfig['online-classes']`). Set it only to the
+owner-reviewed public online-only Acuity scheduler src. Leave it blank until
+online offerings, payment policy and private joining-instruction delivery are
+ready. Invalid/missing values show Coming Soon, with no iframe or Acuity script;
+the general scheduler value is never used as a substitute. Rebuild after changing
+public variables. Changing classes within the selected Acuity catalog then needs
+no website content edits or redeploys.
+
+The existing AcuityEmbed handles online context, localized titles, native lazy
+loading and direct recovery. Online frames mount after hydration to observe fast
+loads; a server-rendered direct link works without JavaScript. Acuity owns the
+catalog, transactions and meeting-link delivery; meeting/video URLs never belong
+in this variable or public website content. No provider or live classes are assumed.
+
+No analytics vendor is currently installed. `lib/analytics.ts` dispatches
+`wandering-luna:analytics` CustomEvents with event name, language, fixed source and
+CTA location only. Connect an approved analytics adapter to that event boundary
+when collection is authorized/configured. Nothing is transmitted or persisted by
+this utility. `online_classes_booking_loaded` means iframe load, not booking
+success, availability or payment. No cross-origin transaction telemetry is claimed.

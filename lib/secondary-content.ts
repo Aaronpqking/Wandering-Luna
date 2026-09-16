@@ -7,7 +7,15 @@ export type PageIntro = { eyebrow: string; title: string; intro: string; seo: Pa
 export type VenueDetails = Partial<Record<'venue' | 'address' | 'directions' | 'parking' | 'whatToBring' | 'weatherNotes', string>>;
 export type LocationContent = PageIntro & { name: string; summary: string; practice: EditorialCopy; details?: VenueDetails };
 export type PublicPageKey = 'gatherings' | 'retreats' | 'about' | 'contact';
+export type OnlineClassesContent = PageIntro & {
+  homeBody: string; homeCta: string; heroCta: string; value: EditorialCopy;
+  howTitle: string; steps: readonly EditorialCopy[]; bookingTitle: string;
+  comingTitle: string; comingBody: string; instagram: string;
+  faqTitle: string; faq: readonly EditorialCopy[];
+  finalTitle: string; finalBody: string; finalCta: string;
+};
 export type SecondaryContent = {
+  onlineClasses: OnlineClassesContent;
   gatherings: PageIntro & { introduction: EditorialCopy; meaningTitle: string; meaning: readonly EditorialCopy[]; community: EditorialCopy; upcoming: EditorialCopy };
   retreats: PageIntro & { introduction: EditorialCopy; philosophy: EditorialCopy; details: EditorialCopy; upcoming: EditorialCopy };
   about: PageIntro & { introduction: EditorialCopy; approachTitle: string; approach: readonly EditorialCopy[]; place: EditorialCopy };
@@ -34,6 +42,67 @@ export type SecondaryContent = {
 // to a specific venue or town without confirmation.
 export const secondaryContent: Record<Locale, SecondaryContent> = {
   en: {
+    onlineClasses: {
+  "eyebrow": "Live online",
+  "title": "Practice with Nicole from anywhere.",
+  "intro": "Make space for movement, breath and connection, wherever you are. Live online yoga brings guided practice into your own space.",
+  "seo": {
+    "title": "Live Online Yoga Classes with Nicole | Wandering Luna",
+    "description": "Explore live online yoga with Nicole. Learn how virtual classes work, what to bring and how to reserve through Wandering Luna when online booking opens."
+  },
+  "homeBody": "A new way to practice together, beyond the distance. Explore live online classes and workshops with Nicole.",
+  "homeCta": "View Online Classes",
+  "heroCta": "View upcoming classes",
+  "value": {
+    "title": "Your space. Our shared practice.",
+    "body": "Join a guided practice from home or wherever you feel comfortable. Live instruction offers time to move, breathe and connect without traveling to an in-person class."
+  },
+  "howTitle": "How online classes work",
+  "steps": [
+    {
+      "title": "Choose a class",
+      "body": "Browse the online classes and workshops in the booking section. Review the session time, timezone and details before reserving."
+    },
+    {
+      "title": "Reserve your place",
+      "body": "Reserve through Acuity and follow the payment options shown for your class. Available booking options and policies are managed there."
+    },
+    {
+      "title": "Join live",
+      "body": "After your reservation is confirmed, check your confirmation and reminders for your private joining instructions."
+    }
+  ],
+  "bookingTitle": "Upcoming online classes",
+  "comingTitle": "Online classes are coming soon.",
+  "comingBody": "Nicole is preparing a new way to practice together from wherever you are. Follow Wandering Luna on Instagram for updates.",
+  "instagram": "Follow on Instagram",
+  "faqTitle": "A few things to know",
+  "faq": [
+    {
+      "title": "How do online classes work?",
+      "body": "Choose and book a live class through the booking section. Joining instructions are sent after your reservation is confirmed."
+    },
+    {
+      "title": "What do I need?",
+      "body": "A device with internet access and enough space to comfortably participate. Check the class details for any other items to bring."
+    },
+    {
+      "title": "Can I join from anywhere?",
+      "body": "Yes. Online classes are designed to let you practice with Nicole regardless of location. Check the session timezone before booking."
+    },
+    {
+      "title": "What if I need to cancel?",
+      "body": "Review the cancellation and rescheduling policy shown when booking. Follow the instructions in your Acuity confirmation to manage your reservation."
+    },
+    {
+      "title": "Will classes be recorded?",
+      "body": "Recording availability may vary by class. Check the class details when booking; recordings are not guaranteed."
+    }
+  ],
+  "finalTitle": "Make room for a little connection.",
+  "finalBody": "Explore the next opportunity to practice together online.",
+  "finalCta": "Explore online booking"
+},
 "gatherings": {
     "eyebrow": "Ritual · Reflection · Community",
     "title": "Gather beyond the mat.",
@@ -232,6 +301,67 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
   },
   es: {
+    onlineClasses: {
+  "eyebrow": "En vivo · En línea",
+  "title": "Practica con Nicole desde donde estés.",
+  "intro": "Haz espacio para moverte, respirar y conectar. El yoga en vivo y en línea lleva una práctica guiada a tu propio espacio.",
+  "seo": {
+    "title": "Clases de Yoga en Línea con Nicole | Wandering Luna",
+    "description": "Explora el yoga en vivo y en línea con Nicole. Conoce cómo serán las clases, qué necesitas y cómo reservar con Wandering Luna cuando abran las reservas."
+  },
+  "homeBody": "Una nueva forma de compartir la práctica, sin importar la distancia. Explora las clases y los talleres en vivo con Nicole.",
+  "homeCta": "Ver clases en línea",
+  "heroCta": "Ver próximas clases",
+  "value": {
+    "title": "Tu espacio. Una práctica compartida.",
+    "body": "Disfruta de una práctica guiada desde tu casa o desde un lugar donde te sientas a gusto. Muévete, respira y conecta en vivo sin tener que trasladarte a una clase presencial."
+  },
+  "howTitle": "Cómo funcionan las clases en línea",
+  "steps": [
+    {
+      "title": "Elige una clase",
+      "body": "Explora las clases y los talleres en la sección de reservas. Revisa la hora, la zona horaria y los detalles antes de elegir."
+    },
+    {
+      "title": "Reserva tu espacio",
+      "body": "Reserva a través de Acuity y sigue las opciones de pago de tu clase. Allí se gestionan las opciones de reserva y las políticas aplicables."
+    },
+    {
+      "title": "Conéctate en vivo",
+      "body": "Cuando se confirme tu reserva, revisa la confirmación y los recordatorios para encontrar tus instrucciones privadas de acceso."
+    }
+  ],
+  "bookingTitle": "Próximas clases en línea",
+  "comingTitle": "Pronto tendremos clases en línea.",
+  "comingBody": "Nicole está preparando una nueva forma de practicar en comunidad desde donde estés. Sigue a Wandering Luna en Instagram para enterarte de las novedades.",
+  "instagram": "Síguenos en Instagram",
+  "faqTitle": "Antes de comenzar",
+  "faq": [
+    {
+      "title": "¿Cómo funcionan las clases en línea?",
+      "body": "Elige y reserva una clase en vivo en la sección de reservas. Recibirás las instrucciones de acceso cuando se confirme tu reserva."
+    },
+    {
+      "title": "¿Qué necesito?",
+      "body": "Un dispositivo con acceso a internet y suficiente espacio para participar con comodidad. Revisa los detalles de la clase por si necesitas algo más."
+    },
+    {
+      "title": "¿Puedo participar desde cualquier lugar?",
+      "body": "Sí. Las clases en línea te permiten practicar con Nicole sin importar dónde estés. Revisa la zona horaria de la sesión antes de reservar."
+    },
+    {
+      "title": "¿Qué pasa si necesito cancelar?",
+      "body": "Consulta la política de cancelación y cambios al reservar. Sigue las instrucciones de tu confirmación de Acuity para gestionar tu reserva."
+    },
+    {
+      "title": "¿Se grabarán las clases?",
+      "body": "La disponibilidad de grabaciones puede variar según la clase. Consulta los detalles al reservar; no se garantizan grabaciones."
+    }
+  ],
+  "finalTitle": "Un espacio para conectar.",
+  "finalBody": "Descubre la próxima oportunidad de compartir la práctica en línea.",
+  "finalCta": "Explorar reservas en línea"
+},
 "gatherings": {
     "eyebrow": "Ritual · Reflexión · Comunidad",
     "title": "Más allá de la práctica, el encuentro.",
@@ -434,6 +564,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
 /** Semantic path only; callers first validate the locale URL via resolveRoute. */
 export function secondaryMetadata(locale: Locale, semanticPath: string): PageSEO | undefined {
   const copy = secondaryContent[locale];
+  if (semanticPath === 'online-classes') return copy.onlineClasses.seo;
   if (semanticPath === 'gatherings' || semanticPath === 'retreats' || semanticPath === 'about' || semanticPath === 'contact') return copy[semanticPath].seo;
   if (semanticPath === 'schedule') return copy.schedule.seo;
   if (semanticPath === 'locations') return copy.locations.seo;

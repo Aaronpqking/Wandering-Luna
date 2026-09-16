@@ -146,3 +146,20 @@ Marketing graphics are context only; do not create offerings from them.
 
 Return this sheet before live activation. Account language, payment policy,
 waiver approval and booking acceptance are owner decisions, not code defaults.
+
+
+## Live online classes — activation inputs
+
+- Stable public online-only scheduler src: BUSINESS_FACT_REQUIRED
+- Online catalog scope (e.g. owner-confirmed online calendar) and future classes remain visible without website edits: BUSINESS_FACT_REQUIRED
+- Real online Group Classes, calendar assignment, duration, capacity, dates/timezone, recurrence and prices: BUSINESS_FACT_REQUIRED
+- Meeting provider chosen and connected/configured by owner: BUSINESS_FACT_REQUIRED
+- Private joining instructions delivered correctly by Acuity confirmations and reminders: BUSINESS_FACT_REQUIRED
+- Payment policy/processor, waiver/intake, cancellation rules and recording expectations reviewed: BUSINESS_FACT_REQUIRED
+
+The website uses NEXT_PUBLIC_ACUITY_ONLINE_CLASSES_URL only after review. Do not
+supply a private meeting URL. No class IDs or online catalog have been invented.
+Choose a stable Acuity entry point that includes future online classes; a link to
+one appointment type may omit new types. If Acuity supplies a currently unsupported
+public URL shape, review it before changing the parser. Do not manually invent
+category or provider parameters. Missing/invalid configuration shows Coming Soon.

@@ -1,4 +1,5 @@
 import type { Locale, SiteContent } from '@/lib/content';
+import { HomeOnlineClasses } from '@/components/home/online-classes';
 import { HomeHero } from '@/components/home/hero';
 import { HomePractice } from '@/components/home/practice';
 import { HomeSchedule } from '@/components/home/schedule';
@@ -16,6 +17,7 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: SiteContent }
       <HomeHero locale={locale} copy={copy} />
       <HomePractice locale={locale} copy={copy} />
       <HomeSchedule locale={locale} copy={copy} />
+      <HomeOnlineClasses locale={locale} />
       <HomeLocations locale={locale} copy={copy} />
       <HomeAbout locale={locale} copy={copy} />
       <HomeGatherings locale={locale} copy={copy} />
