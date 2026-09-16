@@ -121,4 +121,5 @@ and iframe src `https://app.acuityscheduling.com/schedule.php?owner=27665077&ref
 The existing parser and wrapper support both without application changes. Use the
 exact iframe src for the authorized Preview; the direct-open recovery link retains
 the same URL. The expired trial and legacy account configuration remain external
-transaction blockers. See [the current operating model](docs/acuity-operating-model.md).
+transaction blockers. See [the current operating model](docs/acuity-operating-model.md)
+and [Stage 4.3 acceptance report](docs/stage4-3-report.md).

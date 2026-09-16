@@ -23,6 +23,11 @@ Central Time in the scheduling preview. These are not approved Wandering Luna
 offerings or timezone decisions. Account cleanup and subscription changes are
 separate owner/admin actions, not authorized engineering changes.
 
+Stage 4.3 read-only browser observation: both supplied public entry points display
+"Scheduling is currently unavailable" and say bookings are paused. No booking,
+admin action or payment was attempted. URL/snippet inputs are now confirmed;
+account activation and operational readiness remain blocked.
+
 Keep Production's scheduler unconfigured while activation is blocked. Stage 4.3
 explicitly authorizes the real URL in local and branch-specific Preview builds
 to validate the wrapper independently of transaction readiness.
