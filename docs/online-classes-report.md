@@ -113,7 +113,19 @@ virtual keyboard or joining-instruction delivery. Physical iOS Safari/Android
 Chrome and the actual configured scheduler still require acceptance. The known
 favicon 404 is unrelated and unchanged.
 
-Preview: pending deployment verification; no protected runtime acceptance claimed.
+Preview deployment: PASS / Ready, with Vercel build and lint gates passing.
+URL: https://wandering-luna-i3f9pm1kd-eleanor-v1.vercel.app
+Deployment: `dpl_G38DZNHKNG5mxhG6nHBEMVJvagy5`.
+Source: `df1f97cc55c78224919054f22a750d40c6ab5a15`, uploaded from a clean git archive.
+Both scheduler values are blank for this deployment, with
+NEXT_PUBLIC_SITE_URL=https://wandering-luna.vercel.app. These are deployment-local
+Preview values; no project-wide or Production environment was changed. Later
+handoff changes affect documentation only.
+
+Unauthenticated access returned HTTP 302 to Vercel SSO. Protected Preview browser
+acceptance remains BLOCKED; no protection settings or access tokens were changed.
+The owner can review EN/ES in their authorized Vercel session. Local browser
+results are not a claim of completed Vercel runtime acceptance.
 
 ## Exact owner/admin setup and remaining gates
 
@@ -149,3 +161,32 @@ no class records to maintain. Changing the catalog URL itself requires a rebuild
 
 The end-to-end live feature is not declared complete while these external gates
 remain. The coming-soon experience is deliberate and ready to review.
+
+## File inventory
+
+- `.env.example`
+- `README.md`
+- `app/[locale]/[[...segments]]/page.tsx`
+- `components/acuity-embed.tsx`
+- `components/home/home-page.tsx`
+- `components/home/online-classes.tsx`
+- `components/mobile-nav.tsx`
+- `components/online-classes-actions.tsx`
+- `components/secondary/online-classes.tsx`
+- `components/site-footer.tsx`
+- `components/site-header.tsx`
+- `docs/acuity-input-sheet.md`
+- `docs/online-classes-report.md`
+- `lib/acuity.ts`
+- `lib/analytics.ts`
+- `lib/content.ts`
+- `lib/routes.ts`
+- `lib/secondary-content.ts`
+- `next.config.js`
+- `scripts/verify-routes.mjs`
+- `tests/acuity-embed.test.mjs`
+- `tests/online-classes.test.mjs`
+- `tests/routes.test.mjs`
+- `tests/secondary.test.mjs`
+
+Unrelated `.gitignore` changes were preserved and excluded from the implementation commit and deployment snapshot.
