@@ -17,8 +17,15 @@ passwords, API keys, session cookies, admin URLs, payment details or client reco
 - Account notice: "Your trial expired on November 26, 2022. Subscribe now to continue using your scheduling page."
 - ACUITY_ACCOUNT_REACTIVATION_BLOCKED: YES, until active subscription and public scheduling are confirmed.
 
-Zero appointments does not establish that no appointment types or classes exist.
-Keep NEXT_PUBLIC_ACUITY_SCHEDULER_URL blank while activation is blocked.
+Stage 4.3 adds confirmed public links and the account-generated snippet below.
+Owner inspection also reports legacy business/provider/offering configuration and
+Central Time in the scheduling preview. These are not approved Wandering Luna
+offerings or timezone decisions. Account cleanup and subscription changes are
+separate owner/admin actions, not authorized engineering changes.
+
+Keep Production's scheduler unconfigured while activation is blocked. Stage 4.3
+explicitly authorizes the real URL in local and branch-specific Preview builds
+to validate the wrapper independently of transaction readiness.
 
 ## Account
 
@@ -30,9 +37,12 @@ Keep NEXT_PUBLIC_ACUITY_SCHEDULER_URL blank while activation is blocked.
 
 ## Scheduler
 
-- General Scheduling Page URL: BUSINESS_FACT_REQUIRED
-- Exact copied Embed Scheduler snippet (Scheduling Page → Link → Direct Links & Embedding): BUSINESS_FACT_REQUIRED
-- Main website choice, General Scheduler or All Classes, and reason based on actual account structure: BUSINESS_FACT_REQUIRED
+- General Scheduling Page URL: https://wandering-luna-schedule.as.me/
+- CUSTOM_PUBLIC_URL_EXISTS: YES
+- Public owner identifier: 27665077
+- Confirmed iframe src: https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=embedded_csp
+- Exact copied Embed Scheduler snippet: supplied by owner; preserved below.
+- Preview entry point: supplied default scheduler, without invented filters. Final customer-facing General Scheduler versus All Classes decision after account cleanup: BUSINESS_FACT_REQUIRED
 - Real public appointmentType/class selectors, if needed: BUSINESS_FACT_REQUIRED
 - Real calendarID and operational reason, only if needed: BUSINESS_FACT_REQUIRED
 
@@ -43,7 +53,28 @@ Review the supplied snippet before activation: extract only the iframe src,
 decode HTML ampersand separators, and compare host/path/query with
 parseSchedulerUrl(). Extend the parser and add a public-shape regression test
 only if the real official snippet demonstrates a legitimate unsupported shape.
-Never retain customer prefill or private parameters. No snippet has been supplied.
+Never retain customer prefill or private parameters. The supplied exact src and
+branded URL both validate unchanged; no parser extension is needed. The recovery
+link uses the same iframe src to preserve the same booking state. Booking-button
+and booking-bar refs are intentionally rejected.
+
+```html
+<iframe
+  src="https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=embedded_csp"
+  title="Schedule Appointment"
+  width="100%"
+  height="800"
+  frameBorder="0"
+  allow="payment">
+</iframe>
+<script
+  src="https://embed.acuityscheduling.com/js/embed.js"
+  type="text/javascript">
+</script>
+```
+
+This is a public reference snippet, not raw HTML to inject into React. The existing
+component provides a localized accessible title and loads embed.js via next/script.
 
 ## Offerings — repeat for every actual appointment type
 

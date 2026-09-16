@@ -12,21 +12,33 @@ import { social } from '../lib/site-config.ts';
 const require = createRequire(import.meta.url);
 // Render the actual component at each hook state using existing TypeScript/React.
 // No browser, network, test framework dependency or copied rendering logic.
-function render(status, locale) {
+function render(status, locale, url = 'https://example.as.me/', scripts = []) {
   const exports = {};
   const source = ts.transpileModule(readFileSync(new URL('../components/acuity-embed.tsx', import.meta.url), 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
   runInNewContext(source, { exports, require: name => {
     if (name === 'react') return { useState: () => [status, () => {}], useEffect: () => {} };
-    if (name === 'next/script') return { default: () => null };
+    if (name === 'next/script') return { default: props => { scripts.push(props); return null; } };
     if (name === '@/lib/acuity') return acuity;
     if (name === '@/lib/site-config') return { social };
     return require(name);
   }});
-  return renderToStaticMarkup(exports.AcuityEmbed({url:'https://example.as.me/',locale}));
+  return renderToStaticMarkup(exports.AcuityEmbed({url,locale}));
 }
 for (const locale of ['en','es']) {
+  test(`${locale}: real official embed retains src, dimensions and one resize script`, () => {
+    const url = 'https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=embedded_csp';
+    const scripts = [];
+    const html = render('loaded', locale, url, scripts);
+    const escaped = url.replaceAll('&', '&amp;');
+    assert.ok(html.includes(`src="${escaped}"`));
+    assert.ok(html.includes(`href="${escaped}"`));
+    assert.match(html, /<iframe[^>]*width="100%"[^>]*height="800"[^>]*frameBorder="0"[^>]*allow="payment"/);
+    assert.equal(scripts.length, 1);
+    assert.equal(scripts[0].src, 'https://embed.acuityscheduling.com/js/embed.js');
+    assert.equal(scripts[0].strategy, 'afterInteractive');
+  });
   test(`${locale}: loaded embed never displays unavailable or loading message`, () => {
     const html=render('loaded',locale);
     assert.ok(!html.includes(bookingCopy[locale].unavailable));

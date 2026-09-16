@@ -8,6 +8,21 @@ test('absent and malformed scheduler configuration safely disables integration',
 test('public general scheduler links are preserved without invented parameters', () => {
   for (const value of ['https://example.as.me/', 'https://example.acuityscheduling.com/', 'https://acuityscheduling.com/schedule.php?owner=123']) assert.equal(parseSchedulerUrl(value), value);
 });
+test('real account public URL and official iframe src are accepted unchanged', () => {
+  for (const url of [
+    'https://wandering-luna-schedule.as.me/',
+    'https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=embedded_csp',
+  ]) assert.equal(parseSchedulerUrl(url), url);
+});
+test('real account iframe authority rejects other integration refs and malformed owners', () => {
+  for (const ref of ['booking_button', 'booking_bar', 'arbitrary']) {
+    assert.equal(parseSchedulerUrl(`https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=${ref}`), null);
+  }
+  for (const owner of ['', '0', '-1', '01', '1.5', '1e3', 'not-an-id']) {
+    assert.equal(parseSchedulerUrl(`https://app.acuityscheduling.com/schedule.php?owner=${owner}&ref=embedded_csp`), null);
+  }
+  assert.equal(parseSchedulerUrl('https://secure.acuityscheduling.com/admin.php'), null);
+});
 test('booking context provides both website languages without translating the iframe', () => {
   for (const locale of ['en', 'es']) for (const value of Object.values(bookingCopy[locale])) assert.ok(value.length > 0);
   assert.notEqual(bookingCopy.en.title, bookingCopy.es.title);

@@ -90,8 +90,9 @@ Stage 3B extends the same editorial components without dependency changes. Gathe
 
 See [the Acuity operating model](docs/acuity-operating-model.md) for account setup,
 confirmed versus recommended decisions, activation inputs and acceptance.
-Set `NEXT_PUBLIC_ACUITY_SCHEDULER_URL` only to the owner-confirmed active public
-General Scheduling Page URL after matching its official embed snippet. Missing
+Set `NEXT_PUBLIC_ACUITY_SCHEDULER_URL` to the reviewed official iframe src. Customer
+activation requires an active, configured account; Stage 4.3 explicitly permits
+the real src on local and branch-specific Preview for wrapper validation. Missing
 or invalid values preserve the booking-not-connected state. The scheduler lives
 on EN Schedule / ES Horario; homepage and location CTAs lead there. No Acuity API
 or payment backend is included.
@@ -112,5 +113,12 @@ changes. Use [the Acuity input sheet](docs/acuity-input-sheet.md) before activat
 
 Stage 4.2 records the owner's September 15, 2026 account observation: admin
 access is available, but the trial expired November 26, 2022 and public scheduling
-is blocked. Keep the scheduler URL blank until reactivation and the real public
-snippet and operating settings are confirmed. See [the Stage 4.2 report](docs/stage4-2-report.md).
+is blocked. Keep Production's scheduler unconfigured until reactivation and
+operating settings are confirmed. See [the Stage 4.2 report](docs/stage4-2-report.md).
+
+Stage 4.3 confirms the branded public link `https://wandering-luna-schedule.as.me/`
+and iframe src `https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=embedded_csp`.
+The existing parser and wrapper support both without application changes. Use the
+exact iframe src for the authorized Preview; the direct-open recovery link retains
+the same URL. The expired trial and legacy account configuration remain external
+transaction blockers. See [the current operating model](docs/acuity-operating-model.md).

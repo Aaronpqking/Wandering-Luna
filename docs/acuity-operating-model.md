@@ -8,16 +8,16 @@ appointments; this does not establish the offering inventory. Acuity reports a
 trial expiration of 2022-11-26 and requires subscription to continue public
 scheduling. ACUITY_ACCOUNT_REACTIVATION_BLOCKED remains in effect until active
 subscription and public scheduling are confirmed. Plan, timezone, language,
-official public snippet and operational settings remain BUSINESS_FACT_REQUIRED.
+and operational settings remain BUSINESS_FACT_REQUIRED. The public snippet was subsequently supplied in Stage 4.3 (below).
 The earlier source/plan recommendations below are historical context, not
 confirmed account configuration. Use the updated [input sheet](acuity-input-sheet.md)
-and [Stage 4.2 report](stage4-2-report.md) for the current handoff.
+and [Stage 4.3 report](stage4-3-report.md) for the current handoff.
 
 ## Confirmed
 
-The user authorized Acuity as booking/business authority and Next.js as brand, editorial, discovery and SEO authority. Instagram is the confirmed contact channel. Puerto Rico is the operating context. The approved source is Stage 3B `60cd4302488a00d035f5d96ccd3f2808be978af0`; Next 16.3.4 and React 19.3.0 remain unchanged.
+The user authorized Acuity as booking/business authority and Next.js as brand, editorial, discovery and SEO authority. Instagram is the confirmed contact channel. Puerto Rico is the operating context. The Stage 4.3 source is `feat/stage-4-2-acuity-activation` at `fbc88bdacf73619bbbeae66a5d2010ac545c5f9d`; Next 16.3.4 and React 19.3.0 remain unchanged.
 
-No account URL, account embed snippet or operational account settings have been supplied. Repository configuration contains no live scheduler. Public documentation verifies the generic iframe plus official `https://embed.acuityscheduling.com/js/embed.js` mechanism; it does not establish Nicole's account configuration. [Official embed documentation](https://developers.acuityscheduling.com/) and [website installation guide](https://help.acuityscheduling.com/hc/en-us/articles/16676884389133-Adding-Acuity-Scheduling-to-your-website).
+Stage 4.3 confirms the public branded URL `https://wandering-luna-schedule.as.me/`, public owner `27665077`, and exact account-generated iframe src `https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=embedded_csp`. The exact public snippet is in the input sheet. Both URLs validate unchanged. Operational readiness remains blocked by the expired trial and legacy account configuration. The official `https://embed.acuityscheduling.com/js/embed.js` mechanism is already implemented. [Official embed documentation](https://developers.acuityscheduling.com/) and [website installation guide](https://help.acuityscheduling.com/hc/en-us/articles/16676884389133-Adding-Acuity-Scheduling-to-your-website).
 
 ## Recommended operating structure
 
@@ -34,7 +34,7 @@ Acuity owns availability, capacity, attendees, client records, confirmations, re
 Ask the Acuity admin for these non-secret facts:
 
 - Active account YES/NO, current plan and ownership/billing confirmation.
-- General Scheduling Page URL and exact official snippet: Scheduling Page → Link → Direct Links & Embedding → Embed Scheduler → Copy.
+- Public URL and official snippet: CONFIRMED in Stage 4.3; request a replacement only if owner changes the public entry point after cleanup.
 - Current Scheduling Page Language and intended language; review confirmation/reminder templates as well.
 - Stripe connected YES/NO, payment-at-booking policy and intended wallet support.
 - Actual class names, durations, prices, participant limits, calendars, dates/times, recurrence and confirmed venues/addresses.
@@ -42,11 +42,11 @@ Ask the Acuity admin for these non-secret facts:
 - Approved waiver/terms, optional intake needs, and minor-participant requirements if applicable.
 - Verified production origin and domain ownership; authorized accessible Vercel Preview for acceptance.
 
-Do not send API keys, passwords, admin/session URLs, payment details or private client records. Current blockers: ACUITY_ACCOUNT_INPUT_BLOCKED, ACUITY_EMBED_INPUT_BLOCKED, ACUITY_SCHEDULER_LANGUAGE_CONFIRMATION_REQUIRED / ACUITY_LANGUAGE_CONFIRMATION_BLOCKED, ACUITY_PAYMENT_CONFIGURATION_BLOCKED.
+Do not send API keys, passwords, admin/session URLs, payment details or private client records. Current blockers: ACUITY_ACCOUNT_REACTIVATION_BLOCKED, ACUITY_ACCOUNT_INPUT_BLOCKED, ACUITY_SCHEDULER_LANGUAGE_CONFIRMATION_REQUIRED / ACUITY_LANGUAGE_CONFIRMATION_BLOCKED, ACUITY_PAYMENT_CONFIGURATION_BLOCKED.
 
 ## Website configuration and activation
 
-`NEXT_PUBLIC_ACUITY_SCHEDULER_URL` is the sole public scheduler authority. Leave it blank until the admin confirms the active general scheduler and matches the official snippet. No account identifier is hardcoded. Use the exact reviewed iframe src, decoding HTML &amp; separators to & when entering a URL environment value; do not paste the entire HTML snippet as the URL. Supported inputs are HTTPS branded `*.as.me` / `*.acuityscheduling.com` root or schedule.php links; as.me also supports a single documented letters/numbers/hyphens custom link segment. Shared acuityscheduling.com, www.acuityscheduling.com and app.acuityscheduling.com require /schedule.php and a positive numeric owner. The query allowlist is owner, exact ref=embedded_csp, appointmentType (positive numeric ID or class), and positive numeric calendarID, each at most once. V1 rejects customer prefill, form answers, certificates/coupons, credentials, fragments, unknown parameters/values, admin paths and unrelated hosts. An unusual official snippet must be reviewed rather than guessed or silently rewritten.
+`NEXT_PUBLIC_ACUITY_SCHEDULER_URL` is the sole public scheduler authority. Keep Production unconfigured until operational acceptance. Stage 4.3 explicitly authorizes the confirmed iframe src in local and branch-specific Preview builds for wrapper acceptance while the account is inactive. No account identifier is hardcoded. Use the exact reviewed iframe src, decoding HTML &amp; separators to & when entering a URL environment value; do not paste the entire HTML snippet as the URL. Supported inputs are HTTPS branded `*.as.me` / `*.acuityscheduling.com` root or schedule.php links; as.me also supports a single documented letters/numbers/hyphens custom link segment. Shared acuityscheduling.com, www.acuityscheduling.com and app.acuityscheduling.com require /schedule.php and a positive numeric owner. The query allowlist is owner, exact ref=embedded_csp, appointmentType (positive numeric ID or class), and positive numeric calendarID, each at most once. V1 rejects customer prefill, form answers, certificates/coupons, credentials, fragments, unknown parameters/values, admin paths and unrelated hosts. An unusual official snippet must be reviewed rather than guessed or silently rewritten.
 
 The configured URL is used unchanged for both EN/ES, the iframe and direct-open fallback. No language/filter parameters are invented. Missing/invalid configuration renders the deliberate existing fallback and Instagram. Valid configuration renders the scheduler only on Schedule/Horario; home and locations retain central Schedule CTAs. The official script loads through next/script only with the embed and is deduplicated. The iframe delegates only allow="payment"; no iframe sandbox or global browser-security changes.
 
@@ -55,7 +55,7 @@ The iframe starts at the official 800px height and its official script controls 
 Vercel Preview and Production each require deliberate environment configuration:
 
 - `NEXT_PUBLIC_SITE_URL`: confirmed authoritative production origin for canonical/hreflang/sitemap, including Preview builds. Local default remains http://localhost:3000.
-- `NEXT_PUBLIC_ACUITY_SCHEDULER_URL`: confirmed public general scheduling URL; blank while blocked.
+- `NEXT_PUBLIC_ACUITY_SCHEDULER_URL`: exact confirmed iframe src above for authorized Stage 4.3 Preview; keep Production unconfigured while account activation is blocked.
 
 Public variables are baked into the build: redeploy after changing them. Do not copy secrets into public variables. Do not enable Production merely to test Preview. Schedule/home context, Schedule metadata, Contact guidance and Luquillo reservation wording switch with valid configuration; review all wording against the confirmed operating state before activation. No unconditional claims of live availability have been introduced.
 
@@ -63,7 +63,7 @@ Public variables are baked into the build: redeploy after changing them. Do not 
 
 One shared scheduler/account serves both locale pages. Account language is UNKNOWN; do not choose it for Nicole. Website headings/fallbacks remain EN/ES. Acuity's single Scheduling Page Language is configured at Scheduling Page → Settings; bilingual offering descriptions may be useful, without manipulating iframe controls or duplicating bookings. [Language settings](https://help.acuityscheduling.com/hc/en-us/articles/16676948508685-Changing-your-account-and-scheduling-page-language).
 
-Required business time zone: `America/Puerto_Rico`, not `America/New_York`. Actual account setting: UNVERIFIED, therefore TIMEZONE BLOCKED. Owner may retain client automatic conversion, but must ensure venue/time expectations are clear. No custom timezone logic in Next.js.
+Required business time zone: `America/Puerto_Rico`, not `America/New_York`. Owner reports Central Time in the account scheduling preview; the actual account setting and intended timezone still require confirmation, therefore TIMEZONE BLOCKED. Engineering must not change it in this stage. Owner may retain client automatic conversion, but must ensure venue/time expectations are clear. No custom timezone logic in Next.js.
 
 ## Payment and wallets
 
@@ -94,8 +94,43 @@ On Vercel Preview test EN/ES schedule at 375/390/430px and desktop: selection, s
 
 General Scheduler exposes the account's public offering families. All Classes is the specialized class-list entry point from Direct Links & Embedding. Recommend All Classes on the website if unrelated appointment families coexist; the real account structure and owner choice remain unknown. No selection or real identifier is hardcoded. Other specialized links/parameters need review before extending the allowlist. [Acuity direct-link and custom-path documentation](https://help.acuityscheduling.com/hc/en-us/articles/16676933640461-Sharing-direct-links-to-the-scheduler) and [parameter reference](https://help.acuityscheduling.com/hc/en-us/articles/31919067234445-Parameters-for-dynamic-links).
 
-Acuity's public developer guide verifies iframe plus embed.js and directs owners to copy account code. The current full generated shape is corroborated by the integration platform's own [ShopWired Acuity installation documentation](https://help.shopwired.io/manual/acuity-scheduling): app.acuityscheduling.com/schedule.php, ref=embedded_csp and allow="payment". Nicole's exact account snippet is still required before live activation; this is compatibility work, not verification of her account. Payment permission alone is not wallet acceptance.
+Acuity's public developer guide verifies iframe plus embed.js and directs owners to copy account code. The current full generated shape is corroborated by the integration platform's own [ShopWired Acuity installation documentation](https://help.shopwired.io/manual/acuity-scheduling): app.acuityscheduling.com/schedule.php, ref=embedded_csp and allow="payment". Stage 4.3's supplied real account snippet now confirms this shape; it is compatible without application changes, but does not establish account activation. Payment permission alone is not wallet acceptance.
 
 On Vercel Production (`VERCEL_ENV=production`), missing or invalid NEXT_PUBLIC_SITE_URL now fails the build. HTTPS and a non-loopback origin are required; the existing no-credentials/path/query/fragment checks remain. Ordinary local builds still default to localhost. Current Production configuration should be `NEXT_PUBLIC_SITE_URL=https://wandering-luna.vercel.app`. Preview should normally use that same production canonical origin, not its ephemeral hostname. This is a deployment setting, not a permanent domain hardcoded into application logic. No environment or production deployment was changed here.
 
 Complete [the short input sheet](acuity-input-sheet.md) to finish the operational handoff.
+
+
+## Stage 4.3 Preview boundary
+
+The [official installation guide](https://help.acuityscheduling.com/hc/en-us/articles/16676884389133-Adding-Acuity-Scheduling-to-your-website)
+was reviewed on 2026-09-15. Embedded scheduler is the approved option; the
+website retains its own navigation and CTAs. No Acuity booking button/bar scripts
+or CSS are included. The guide supports default and specialized schedulers from
+Direct Links & Embedding. Existing reviewed appointmentType/calendarID support
+is retained without inventing identifiers.
+
+Use the generated iframe src as environment authority; the branded URL is a
+public direct-entry alternative. The recovery link intentionally continues to
+match the iframe src. Localized wrapper copy does not translate the Acuity UI.
+The supplied default scheduler is for acceptance, not confirmation that the
+legacy account catalog is ready for customers.
+
+Owner-reported legacy business branding, appointment/provider data and Central
+Time must be reviewed by the owner before launch. Do not replicate stale offerings
+in website data. This task does not authorize purchasing/reactivating the account,
+changing business/calendar/class/price/timezone/payment/communication settings,
+editing appointments/client records, or configuring Stripe. Stop transaction
+validation at inactive-account or stale-configuration gates. The earlier supported
+booking-test workflow applies only after readiness and separate authorization.
+
+Preview-only values (public, not credentials):
+
+```dotenv
+NEXT_PUBLIC_ACUITY_SCHEDULER_URL=https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=embedded_csp
+NEXT_PUBLIC_SITE_URL=https://wandering-luna.vercel.app
+```
+
+Scope these to `feat/stage-4-3-acuity-preview`; rebuild after setting them.
+See [Stage 4.3 report](stage4-3-report.md) for deployment and separate website
+embed versus Acuity transaction acceptance. No Production change is authorized.
