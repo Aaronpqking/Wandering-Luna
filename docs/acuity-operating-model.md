@@ -2,6 +2,17 @@
 
 Status: architecture prepared; live activation blocked. No account configuration, bookings or transactions have been performed.
 
+Stage 4.2 account update (owner-reported inspection, 2026-09-15): the real account
+exists and admin access is available. The current calendar displays zero
+appointments; this does not establish the offering inventory. Acuity reports a
+trial expiration of 2022-11-26 and requires subscription to continue public
+scheduling. ACUITY_ACCOUNT_REACTIVATION_BLOCKED remains in effect until active
+subscription and public scheduling are confirmed. Plan, timezone, language,
+official public snippet and operational settings remain BUSINESS_FACT_REQUIRED.
+The earlier source/plan recommendations below are historical context, not
+confirmed account configuration. Use the updated [input sheet](acuity-input-sheet.md)
+and [Stage 4.2 report](stage4-2-report.md) for the current handoff.
+
 ## Confirmed
 
 The user authorized Acuity as booking/business authority and Next.js as brand, editorial, discovery and SEO authority. Instagram is the confirmed contact channel. Puerto Rico is the operating context. The approved source is Stage 3B `60cd4302488a00d035f5d96ccd3f2808be978af0`; Next 16.3.4 and React 19.3.0 remain unchanged.

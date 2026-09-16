@@ -40,7 +40,7 @@ Location detail routes append one of `luquillo`, `palmas-del-mar`, `rio-grande`,
 
 ## Acuity boundary and non-goals
 
-`components/acuity-scheduler.tsx` remains an unconnected integration boundary. The schedule provides an explicit awaiting-booking state and an Instagram inquiry link; no booking form or timetable is rendered. Its original homepage presentation is retained. Acuity is the future operational source of truth for schedules, availability and booking. No Acuity API, iframe, credentials or fake schedule has been added.
+`components/acuity-scheduler.tsx` provides the intentional unconfigured fallback and Instagram inquiry link. Schedule/Horario use `components/acuity-embed.tsx` only when the public scheduler URL validates: the official iframe and resizing script, payment permission, localized wrapper and direct-open recovery are already implemented. Acuity owns availability, bookings and transactions; no Acuity API, credentials or fake schedule is included. The original homepage presentation is retained.
 
 V1 excludes Supabase, a database, authentication, custom admin, custom booking logic, Stripe integration, Acuity/ATH APIs, CMS and new business features. Exact venue details must be confirmed before filling the optional location fields. Event/retreat details and the later content slices remain out of scope.
 
@@ -109,3 +109,8 @@ Vercel Production builds. Local builds retain localhost fallback. Set Production
 `NEXT_PUBLIC_SITE_URL=https://wandering-luna.vercel.app`; Preview normally uses
 the same canonical authority. Update the environment when the owned domain
 changes. Use [the Acuity input sheet](docs/acuity-input-sheet.md) before activation.
+
+Stage 4.2 records the owner's September 15, 2026 account observation: admin
+access is available, but the trial expired November 26, 2022 and public scheduling
+is blocked. Keep the scheduler URL blank until reactivation and the real public
+snippet and operating settings are confirmed. See [the Stage 4.2 report](docs/stage4-2-report.md).
