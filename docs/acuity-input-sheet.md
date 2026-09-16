@@ -34,6 +34,21 @@ to validate the wrapper independently of transaction readiness.
 
 ## Account
 
+Stage 4.4 readiness check: on 2026-09-16 at 03:41:04–03:41:05 UTC
+(September 15, 23:41 America/New_York), fresh read-only browser requests to
+both public URLs below returned HTTP 200 with "Scheduling is currently
+unavailable" and bookings paused. An HTTP 200 error page is not an active
+scheduler. ACCOUNT_READINESS_BLOCKED remains in effect; active acceptance stopped.
+Current subscription/billing status was not inspected in admin.
+
+- Wandering Luna business identity and account ownership approved: BUSINESS_FACT_REQUIRED
+- Legacy public branding/offering/provider cleanup completed: BUSINESS_FACT_REQUIRED
+- Actual Wandering Luna catalog ready for acceptance: BUSINESS_FACT_REQUIRED
+
+The unavailable public page cannot establish that legacy content has been
+removed or that real classes exist. Earlier owner-reported legacy data and
+Central Time remain unresolved until owner confirmation and active UI inspection.
+
 - Active subscription after reactivation (yes/no): BUSINESS_FACT_REQUIRED
 - Current plan: BUSINESS_FACT_REQUIRED
 - Account ownership and billing responsibility confirmed (no billing details): BUSINESS_FACT_REQUIRED

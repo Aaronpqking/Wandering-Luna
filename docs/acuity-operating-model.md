@@ -11,7 +11,19 @@ subscription and public scheduling are confirmed. Plan, timezone, language,
 and operational settings remain BUSINESS_FACT_REQUIRED. The public snippet was subsequently supplied in Stage 4.3 (below).
 The earlier source/plan recommendations below are historical context, not
 confirmed account configuration. Use the updated [input sheet](acuity-input-sheet.md)
-and [Stage 4.3 report](stage4-3-report.md) for the current handoff.
+and [Stage 4.4 report](stage4-4-report.md) for the current handoff.
+
+Stage 4.4 readiness gate: fresh read-only browser checks of both confirmed public
+URLs on 2026-09-16 at 03:41 UTC still displayed "Scheduling is currently
+unavailable" and bookings paused. Active-scheduler acceptance stopped at the
+required account gate. No new Preview deployment, account edit, booking or
+payment was performed. Stage 4.3's local wrapper results remain historical
+evidence, not active-scheduler or production acceptance. PRODUCTION_READY: NO.
+
+Resume only after public scheduling is available and the owner confirms account
+ownership/identity, legacy cleanup, America/Puerto_Rico timezone, approved
+offerings and operating policies. Booking and payment tests each require separate
+explicit authorization. Keep Deployment Protection and Production settings intact.
 
 ## Confirmed
 
