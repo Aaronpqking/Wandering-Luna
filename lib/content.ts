@@ -19,6 +19,7 @@ export type PracticeCategory = {
 export type SiteContent = {
   languageName: string;
   navigation: {
+    onlineClasses: string;
     schedule: string;
     gatherings: string;
     retreats: string;
@@ -86,7 +87,7 @@ export type SiteContent = {
 export const en: SiteContent = {
   languageName: 'English',
   navigation: {
-    schedule: 'Schedule', gatherings: 'Gatherings', retreats: 'Retreats', locations: 'Locations', about: 'About', contact: 'Contact', book: 'Book a class', menu: 'Open menu', close: 'Close menu',
+    onlineClasses: 'Online Classes', schedule: 'Schedule', gatherings: 'Gatherings', retreats: 'Retreats', locations: 'Locations', about: 'About', contact: 'Contact', book: 'Book a class', menu: 'Open menu', close: 'Close menu',
   },
   home: {
     heroEyebrow: 'Wandering Luna',
@@ -150,7 +151,7 @@ export const en: SiteContent = {
 export const es: SiteContent = {
   languageName: 'Espa\u00f1ol',
   navigation: {
-    schedule: 'Horario', gatherings: 'Encuentros', retreats: 'Retiros', locations: 'Lugares', about: 'Sobre Nicole', contact: 'Contacto', book: 'Reserva una clase', menu: 'Abrir men\u00fa', close: 'Cerrar men\u00fa',
+    onlineClasses: 'Clases en Línea', schedule: 'Horario', gatherings: 'Encuentros', retreats: 'Retiros', locations: 'Lugares', about: 'Sobre Nicole', contact: 'Contacto', book: 'Reserva una clase', menu: 'Abrir men\u00fa', close: 'Cerrar men\u00fa',
   },
   home: {
     heroEyebrow: 'Wandering Luna',

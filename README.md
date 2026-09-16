@@ -22,12 +22,13 @@ npm run verify:routes
 
 ## V1 architecture and routing
 
-`lib/content.ts` owns homepage and navigation copy; `lib/secondary-content.ts` owns typed EN/ES secondary pages, optional venue details, CTAs and unique SEO content. `lib/routes.ts` is the authority for route translation, allowed routes, static generation, the language switcher and publication status. The sitemap contains 23 URLs: the neutral entry and all 11 valid destinations in each language. All current V1 pages are indexable, including Contact because it contains inquiry guidance and meaningful navigation as well as the confirmed Instagram channel. No dynamic event or retreat detail routes are published. `lib/seo.tsx` uses the same authority for canonical URLs, en/es/x-default alternates, OpenGraph, Twitter and Organization JSON-LD.
+`lib/content.ts` owns homepage and navigation copy; `lib/secondary-content.ts` owns typed EN/ES secondary pages, optional venue details, CTAs and unique SEO content. `lib/routes.ts` is the authority for route translation, allowed routes, static generation, the language switcher and publication status. The sitemap contains 25 URLs: the neutral entry and all 12 valid destinations in each language. All current V1 pages are indexable, including Contact because it contains inquiry guidance and meaningful navigation as well as the confirmed Instagram channel. No dynamic event or retreat detail routes are published. `lib/seo.tsx` uses the same authority for canonical URLs, en/es/x-default alternates, OpenGraph, Twitter and Organization JSON-LD.
 
 | English | Spanish |
 | --- | --- |
 | `/en` | `/es` |
 | `/en/schedule` | `/es/horario` |
+| `/en/online-classes` | `/es/clases-en-linea` |
 | `/en/gatherings` | `/es/encuentros` |
 | `/en/retreats` | `/es/retiros` |
 | `/en/about` | `/es/acerca` |
@@ -40,7 +41,7 @@ Location detail routes append one of `luquillo`, `palmas-del-mar`, `rio-grande`,
 
 ## Acuity boundary and non-goals
 
-`components/acuity-scheduler.tsx` remains an unconnected integration boundary. The schedule provides an explicit awaiting-booking state and an Instagram inquiry link; no booking form or timetable is rendered. Its original homepage presentation is retained. Acuity is the future operational source of truth for schedules, availability and booking. No Acuity API, iframe, credentials or fake schedule has been added.
+`components/acuity-scheduler.tsx` provides the intentional unconfigured fallback and Instagram inquiry link. Schedule/Horario use `components/acuity-embed.tsx` only when the public scheduler URL validates: the official iframe and resizing script, payment permission, localized wrapper and direct-open recovery are already implemented. Acuity owns availability, bookings and transactions; no Acuity API, credentials or fake schedule is included. The original homepage presentation is retained.
 
 V1 excludes Supabase, a database, authentication, custom admin, custom booking logic, Stripe integration, Acuity/ATH APIs, CMS and new business features. Exact venue details must be confirmed before filling the optional location fields. Event/retreat details and the later content slices remain out of scope.
 
@@ -85,3 +86,71 @@ Migration references: [Next 16 upgrade guide](https://nextjs.org/docs/app/guides
 Stage 3A acceptance details: [report](docs/stage3a-report.md). Preview runtime validation requires authorized access when Vercel Deployment Protection is enabled.
 
 Stage 3B extends the same editorial components without dependency changes. Gatherings and Retreats describe the approach with honest future-announcement states, not invented records. See [Stage 3B report](docs/stage3b-report.md) for source override and acceptance results.
+
+### Acuity booking boundary
+
+See [the Acuity operating model](docs/acuity-operating-model.md) for account setup,
+confirmed versus recommended decisions, activation inputs and acceptance.
+Set `NEXT_PUBLIC_ACUITY_SCHEDULER_URL` to the reviewed official iframe src. Customer
+activation requires an active, configured account; Stage 4.3 explicitly permits
+the real src on local and branch-specific Preview for wrapper validation. Missing
+or invalid values preserve the booking-not-connected state. The scheduler lives
+on EN Schedule / ES Horario; homepage and location CTAs lead there. No Acuity API
+or payment backend is included.
+
+Configure Preview and Production scopes deliberately and redeploy after public
+environment changes. `NEXT_PUBLIC_SITE_URL` must be the production origin even
+for preview SEO. On September 10, 2026 the active public site
+`https://wandering-luna.vercel.app/en` still emitted a localhost canonical;
+correct that environment value before production acceptance. No production
+configuration was changed during Stage 4.
+
+
+Stage 4.1 rejects missing, non-HTTPS or loopback `NEXT_PUBLIC_SITE_URL` in
+Vercel Production builds. Local builds retain localhost fallback. Set Production
+`NEXT_PUBLIC_SITE_URL=https://wandering-luna.vercel.app`; Preview normally uses
+the same canonical authority. Update the environment when the owned domain
+changes. Use [the Acuity input sheet](docs/acuity-input-sheet.md) before activation.
+
+Stage 4.2 records the owner's September 15, 2026 account observation: admin
+access is available, but the trial expired November 26, 2022 and public scheduling
+is blocked. Keep Production's scheduler unconfigured until reactivation and
+operating settings are confirmed. See [the Stage 4.2 report](docs/stage4-2-report.md).
+
+Stage 4.3 confirms the branded public link `https://wandering-luna-schedule.as.me/`
+and iframe src `https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=embedded_csp`.
+The existing parser and wrapper support both without application changes. Use the
+exact iframe src for the authorized Preview; the direct-open recovery link retains
+the same URL. The expired trial and legacy account configuration remain external
+transaction blockers. See [the current operating model](docs/acuity-operating-model.md)
+and [Stage 4.3 acceptance report](docs/stage4-3-report.md).
+
+
+### Live online classes
+
+Online Classes is a bilingual editorial offering at `/en/online-classes` and
+`/es/clases-en-linea`; `/online-classes` redirects to the English canonical page.
+Navigation, a homepage section and the footer lead to it. See
+[implementation and activation handoff](docs/online-classes-report.md).
+
+`NEXT_PUBLIC_ACUITY_ONLINE_CLASSES_URL` is the single online-booking configuration
+point in `lib/acuity.ts` (`bookingConfig['online-classes']`). Set it only to the
+owner-reviewed public online-only Acuity scheduler src. Leave it blank until
+online offerings, payment policy and private joining-instruction delivery are
+ready. Invalid/missing values show Coming Soon, with no iframe or Acuity script;
+the general scheduler value is never used as a substitute. Rebuild after changing
+public variables. Changing classes within the selected Acuity catalog then needs
+no website content edits or redeploys.
+
+The existing AcuityEmbed handles online context, localized titles, native lazy
+loading and direct recovery. Online frames mount after hydration to observe fast
+loads; a server-rendered direct link works without JavaScript. Acuity owns the
+catalog, transactions and meeting-link delivery; meeting/video URLs never belong
+in this variable or public website content. No provider or live classes are assumed.
+
+No analytics vendor is currently installed. `lib/analytics.ts` dispatches
+`wandering-luna:analytics` CustomEvents with event name, language, fixed source and
+CTA location only. Connect an approved analytics adapter to that event boundary
+when collection is authorized/configured. Nothing is transmitted or persisted by
+this utility. `online_classes_booking_loaded` means iframe load, not booking
+success, availability or payment. No cross-origin transaction telemetry is claimed.

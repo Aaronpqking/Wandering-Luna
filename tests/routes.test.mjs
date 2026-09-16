@@ -5,7 +5,7 @@ import { alternatePath, localizedPath, resolveRoute } from '../lib/routes.ts';
 // Expected pairs are deliberately independent of the implementation's route map.
 const pairs = [
   ['/en', '/es'],
-  ['/en/schedule', '/es/horario'],
+  ['/en/schedule', '/es/horario'], ['/en/online-classes', '/es/clases-en-linea'],
   ['/en/gatherings', '/es/encuentros'],
   ['/en/retreats', '/es/retiros'],
   ['/en/about', '/es/acerca'],
@@ -33,7 +33,7 @@ test('query, fragment, and untranslated detail slugs survive conversion', () => 
 });
 
 for (const path of [
-  '/en/garbage', '/es/cualquier-cosa', '/en/locations/not-a-location', '/es/lugares/no-existe',
+  '/en/clases-en-linea', '/es/online-classes', '/en/online-classes/extra', '/es/clases-en-linea/extra', '/en/garbage', '/es/cualquier-cosa', '/en/locations/not-a-location', '/es/lugares/no-existe',
   '/en/events/test', '/es/eventos/test', '/en/gatherings/test', '/es/encuentros/test',
   '/en/retreats/test', '/es/retiros/test', '/en/schedule/extra', '/es/horario/extra',
   '/en/locations/luquillo/extra', '/es/lugares/luquillo/extra',
