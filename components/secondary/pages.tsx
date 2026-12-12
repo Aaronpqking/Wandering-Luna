@@ -13,6 +13,7 @@ export function SchedulePage({ locale }: { locale: Locale }) {
     <PageHero page={page} />
     <ImageTextSection locale={locale} copy={page.introduction} photo="practice-yoga">
       <a href="#booking" className="inline-flex min-h-11 items-center text-sm font-semibold text-forest underline underline-offset-4">{schedulerUrl ? bookingCopy[locale].status : shared.bookingStatus}</a>
+      <Link className="block py-3 font-semibold text-forest underline underline-offset-4" href={localizedPath(locale, 'private-experiences')}>{secondaryContent[locale]['private-experiences'].title}</Link>
     </ImageTextSection>
     <section id="booking" className="mx-auto max-w-7xl scroll-mt-8 px-5 sm:px-8 lg:px-12">
       <>{schedulerUrl ? <AcuityEmbed url={schedulerUrl} locale={locale} /> : <AcuityScheduler title={page.booking.title} placeholder={page.booking.body} ctaLabel={shared.instagram} ctaHref={social.instagram.url} />}</>
@@ -44,7 +45,7 @@ export function LocationPage({ locale, slug }: { locale: Locale; slug: LocationS
   const details = visibleVenueDetails(page.details);
   return <main>
     <PageHero page={page} />
-    <ImageTextSection locale={locale} copy={page.practice} photo="practice-gatherings"><ScheduleLink locale={locale} /></ImageTextSection>
+    <ImageTextSection locale={locale} copy={page.practice} photo={({ luquillo: 'sunset', 'palmas-del-mar': 'hero', naguabo: 'stretch' } as const)[slug]}><ScheduleLink locale={locale} /></ImageTextSection>
     <div className="bg-soft-white"><EditorialSection title={shared.expectations.title}>
       <p className="max-w-3xl text-lg leading-8 text-charcoal/75">{shared.expectations.body}</p>
       {details.length > 0 && <dl className="mt-10 grid gap-8 sm:grid-cols-2">{details.map(([key, value]) => <div key={key}><dt className="font-semibold text-forest">{shared.detailLabels[key]}</dt><dd className="mt-2 leading-7 text-charcoal/75">{value}</dd></div>)}</dl>}

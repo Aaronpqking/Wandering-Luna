@@ -11,8 +11,8 @@ export function HomeAbout({ locale, copy }: { locale: Locale; copy: SiteContent 
       <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-16">
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
           <Image
-            src="/photos/about-nicole.webp"
-            alt={imageAlt['about-nicole'][locale]}
+            src="/photos/meditation.webp"
+            alt={imageAlt['meditation'][locale]}
             fill
             quality={85}
             sizes="(min-width: 1376px) 579px, (min-width: 1024px) calc((100vw - 160px) / 2.1), (min-width: 768px) calc((100vw - 128px) / 2.1), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"

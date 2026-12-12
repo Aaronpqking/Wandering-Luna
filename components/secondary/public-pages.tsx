@@ -21,15 +21,16 @@ export function GatheringsPage({ locale }: { locale: Locale }) {
     <div className="bg-sage/30"><EditorialSection id="upcoming" title={page.upcoming.title}>
       <p className="max-w-2xl text-lg leading-8 text-charcoal/75">{page.upcoming.body}</p>
       <div className="mt-8 flex flex-wrap items-center gap-5">
+        <ScheduleLink locale={locale} />
         <InstagramLink locale={locale} />
         <Link className="inline-flex min-h-11 items-center font-semibold text-forest underline underline-offset-4" href={localizedPath(locale, 'contact')}>{publicShared.contactLabel}</Link>
       </div>
     </EditorialSection></div>
-    <ImageTextSection locale={locale} copy={page.introduction} photo="practice-gatherings" caption={publicShared.photoCaption}>
+    <ImageTextSection locale={locale} copy={page.introduction} photo="gatherings-candle">
       <ScheduleLink locale={locale} />
     </ImageTextSection>
     <div className="bg-soft-white"><EditorialSection title={page.meaningTitle}><PracticePrinciples items={page.meaning} /></EditorialSection></div>
-    <ImageTextSection locale={locale} copy={page.community} photo="gatherings-night-circle" caption={publicShared.photoCaption}>
+    <ImageTextSection locale={locale} copy={page.community} photo="gatherings-night-circle">
       <Link className="inline-flex min-h-11 items-center font-semibold text-forest underline underline-offset-4" href={localizedPath(locale, 'retreats')}>{page.retreatLink}</Link>
     </ImageTextSection>
   </main>;
@@ -39,7 +40,7 @@ export function RetreatsPage({ locale }: { locale: Locale }) {
   const { retreats: page, publicShared } = secondaryContent[locale];
   return <main>
     <PageHero page={page} />
-    <ImageTextSection locale={locale} copy={page.introduction} preload photo="practice-retreats" caption={publicShared.retreatCaption} imagePosition="object-[50%_65%]" />
+    <ImageTextSection locale={locale} copy={page.introduction} preload photo="practice-retreats" imagePosition="object-[50%_65%]" />
     <EditorialSection title={page.philosophy.title}>
       <p className="max-w-3xl text-lg leading-8 text-charcoal/75">{page.philosophy.body}</p>
       <div className="mt-12 max-w-3xl border-t border-forest/20 pt-8"><h3 className="font-display text-3xl text-forest">{page.details.title}</h3><p className="mt-5 leading-8 text-charcoal/75">{page.details.body}</p></div>
@@ -49,10 +50,12 @@ export function RetreatsPage({ locale }: { locale: Locale }) {
 }
 
 export function AboutPage({ locale }: { locale: Locale }) {
-  const { about: page, publicShared, shared } = secondaryContent[locale];
+  const { about: page, shared } = secondaryContent[locale];
   return <main>
     <PageHero page={page} />
-    <ImageTextSection locale={locale} copy={page.introduction} preload photo="about-nicole" caption={publicShared.portraitCaption} />
+    <ImageTextSection locale={locale} copy={page.introduction} preload photo="meditation">
+      <Link className="inline-flex py-3 font-semibold text-forest underline underline-offset-4" href={localizedPath(locale, 'private-experiences')}>{secondaryContent[locale]['private-experiences'].title}</Link>
+    </ImageTextSection>
     <div className="bg-soft-white"><EditorialSection title={page.approachTitle}><PracticePrinciples items={page.approach} /></EditorialSection></div>
     <EditorialSection title={page.place.title}>
       <p className="max-w-3xl text-lg leading-8 text-charcoal/75">{page.place.body}</p>
@@ -67,14 +70,11 @@ export function ContactPage({ locale }: { locale: Locale }) {
   const channels = optionalContactLinks();
   return <main>
     <PageHero page={page} />
-    <EditorialSection title={page.reachOut.title}>
-      <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
-        <p className="max-w-2xl text-lg leading-8 text-charcoal/75">{page.reachOut.body}</p>
+    <ImageTextSection locale={locale} photo="portrait" copy={page.reachOut}>
         <div className="border-l-2 border-gold pl-6"><p className="mb-5 break-words font-display text-3xl text-forest">{social.instagram.handle}</p><InstagramLink locale={locale} />
           {channels.length > 0 && <ul className="mt-8 space-y-3">{channels.map(channel => <li key={channel.kind}><a href={channel.href} className="inline-flex min-h-11 max-w-full items-center break-all text-forest underline underline-offset-4">{publicShared.channelLabels[channel.kind]}: {channel.label}</a></li>)}</ul>}
         </div>
-      </div>
-    </EditorialSection>
+    </ImageTextSection>
     <div className="bg-soft-white"><EditorialSection title={page.topicsTitle}>
       <ul className="divide-y divide-forest/20">{page.topics.map(topic => <li key={topic.path} className="grid gap-4 py-8 first:pt-0 md:grid-cols-[1fr_2fr] md:gap-12">
         <h3 className="font-display text-3xl leading-tight text-forest">{topic.title}</h3>
@@ -84,7 +84,23 @@ export function ContactPage({ locale }: { locale: Locale }) {
   </main>;
 }
 
-const publicPages = { gatherings: GatheringsPage, retreats: RetreatsPage, about: AboutPage, contact: ContactPage };
+function PrivateExperiencesPage({ locale }: { locale: Locale }) {
+  const page = secondaryContent[locale]['private-experiences'];
+  return <main>
+    <PageHero page={page} />
+    {page.services.map((service, index) => (
+      <div key={service.photo} className={index === 1 ? 'bg-sage/30 md:[&_figure]:order-last' : undefined}>
+        <ImageTextSection locale={locale} photo={service.photo} copy={service} preload={index === 0}>
+          <Link href={localizedPath(locale, 'contact')} className="inline-flex min-h-12 items-center rounded-full bg-forest px-7 py-4 text-sm font-semibold text-ivory hover:bg-night">
+            {service.action}
+          </Link>
+        </ImageTextSection>
+      </div>
+    ))}
+  </main>;
+}
+
+const publicPages = { 'private-experiences': PrivateExperiencesPage, gatherings: GatheringsPage, retreats: RetreatsPage, about: AboutPage, contact: ContactPage };
 export function PublicPage({ locale, page }: { locale: Locale; page: PublicPageKey }) {
   const Page = publicPages[page];
   return <Page locale={locale} />;

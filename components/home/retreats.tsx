@@ -11,8 +11,8 @@ export function HomeRetreats({ locale, copy }: { locale: Locale; copy: SiteConte
       <div className="mx-auto max-w-7xl">
         <div className="relative aspect-[16/10] w-full min-h-[34rem] overflow-hidden rounded-2xl sm:aspect-[16/7]">
           <Image
-            src="/photos/practice-retreats.webp"
-            alt={imageAlt['practice-retreats'][locale]}
+            src="/photos/sunset.webp"
+            alt={imageAlt['sunset'][locale]}
             fill
             quality={85}
             sizes="(min-width: 1376px) 1280px, (min-width: 1024px) calc(100vw - 96px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"

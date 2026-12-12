@@ -27,8 +27,8 @@ export function HomeGatherings({ locale, copy }: { locale: Locale; copy: SiteCon
         <div className="mt-12 grid gap-4 sm:grid-cols-3">
           <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
             <Image
-              src="/photos/practice-gatherings.webp"
-              alt={imageAlt['practice-gatherings'][locale]}
+              src="/photos/beach-class.webp"
+              alt={imageAlt['beach-class'][locale]}
               fill
               quality={85}
               sizes="(min-width: 1376px) 416px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 640px) calc((100vw - 96px) / 3), calc(100vw - 40px)"

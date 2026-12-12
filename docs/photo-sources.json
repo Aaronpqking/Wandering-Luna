@@ -40,6 +40,41 @@
       "role": "social-group",
       "source": "assets/wandering-luna-webp/AE841F54-9EB2-4467-B84A-31519BDA8AE5.webp",
       "publicPath": "/photos/social-group.webp"
+    },
+    {
+      "role": "flower-cups",
+      "source": "assets/wandering-luna-webp/8b81c81a-9c38-4381-bb24-28dc5b0768c1.webp",
+      "publicPath": "/photos/flower-cups.webp"
+    },
+    {
+      "role": "meditation",
+      "source": "assets/wandering-luna-webp/IMG_2263.webp",
+      "publicPath": "/photos/meditation.webp"
+    },
+    {
+      "role": "beach-class",
+      "source": "assets/wandering-luna-webp/1F7EE712-3095-4FFC-8983-2421AF7A0DEE.webp",
+      "publicPath": "/photos/beach-class.webp"
+    },
+    {
+      "role": "sunset",
+      "source": "assets/wandering-luna-webp/91D1098A-1B5D-4577-AF04-3FC3652FF0C1.webp",
+      "publicPath": "/photos/sunset.webp"
+    },
+    {
+      "role": "seated",
+      "source": "assets/wandering-luna-webp/8a8e794f-926d-43ff-9722-0a733404622f.webp",
+      "publicPath": "/photos/seated.webp"
+    },
+    {
+      "role": "portrait",
+      "source": "assets/wandering-luna-webp/22e37881-adf3-4336-b03c-dcce068d25b1.webp",
+      "publicPath": "/photos/portrait.webp"
+    },
+    {
+      "role": "stretch",
+      "source": "assets/wandering-luna-webp/8f429110-f85a-4396-8601-32f6546460a9.webp",
+      "publicPath": "/photos/stretch.webp"
     }
   ]
 }

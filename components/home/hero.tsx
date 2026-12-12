@@ -10,23 +10,23 @@ export function HomeHero({ locale, copy }: { locale: Locale; copy: SiteContent }
     <section className="relative min-h-[100svh] w-full overflow-hidden bg-night" aria-label="Hero">
       <div className="absolute inset-0">
         <Image
-          src="/photos/hero.webp"
-          alt={imageAlt['hero'][locale]}
+          src="/photos/practice-gatherings.webp"
+          alt={imageAlt['practice-gatherings'][locale]}
           fill
           quality={85}
           preload
           sizes="100vw"
-          className="object-cover object-[50%_30%]"
+          className="object-cover object-[50%_40%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/50 to-night/65" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/55 to-night/70" />
       </div>
-      <div className="relative flex min-h-[100svh] flex-col justify-end px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
+      <div className="relative flex min-h-[100svh] flex-col justify-end px-5 pt-32 pb-24 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
         <div className="mx-auto w-full max-w-7xl">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">{h.heroEyebrow}</p>
-          <h1 className="mt-5 max-w-3xl font-display text-5xl leading-[0.98] tracking-[-0.055em] text-ivory sm:text-6xl lg:text-7xl">
+          <h1 className="mt-5 max-w-3xl text-balance font-display text-5xl leading-[0.98] tracking-[-0.055em] text-ivory sm:text-6xl lg:text-7xl">
             {h.heroTitle}
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-7 text-ivory/80 sm:text-lg">
+          <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-ivory/80 sm:text-lg">
             {h.heroSupport}
           </p>
           <p className="mt-2 max-w-xl text-sm leading-6 text-ivory/90">
@@ -47,7 +47,7 @@ export function HomeHero({ locale, copy }: { locale: Locale; copy: SiteContent }
             </Link>
           </div>
         </div>
-        <div className="mx-auto mt-12 w-full max-w-7xl">
+        <div className="mx-auto mt-12 hidden w-full sm:block max-w-7xl">
           <p className="text-[0.65rem] font-medium uppercase tracking-[0.3em] text-ivory/80">
             {h.heroScroll}
           </p>

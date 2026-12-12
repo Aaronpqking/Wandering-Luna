@@ -4,6 +4,7 @@ export type Locale = (typeof locales)[number];
 // Semantic English keys are the route authority. Only the section is translated;
 // location slugs remain unchanged in both languages.
 export const routeSegments = {
+  'private-experiences': { en: 'private-experiences', es: 'experiencias-privadas' },
   schedule: { en: 'schedule', es: 'horario' },
   gatherings: { en: 'gatherings', es: 'encuentros' },
   retreats: { en: 'retreats', es: 'retiros' },
@@ -55,7 +56,7 @@ export type LocationSlug = (typeof locationSlugs)[number];
 // Navigation support and publication stay separate. All V1 page families now have
 // complete editorial content; unconfirmed event/retreat detail routes remain invalid.
 export const routePublication = {
-  home: true, schedule: true, locations: true, location: true,
+  home: true, 'private-experiences': true, schedule: true, locations: true, location: true,
   gatherings: true, retreats: true, about: true, contact: true,
 } as const;
 

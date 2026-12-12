@@ -20,6 +20,7 @@ export type SiteContent = {
   languageName: string;
   navigation: {
     schedule: string;
+    privateSessions: string;
     gatherings: string;
     retreats: string;
     locations: string;
@@ -87,22 +88,22 @@ export type SiteContent = {
 export const en: SiteContent = {
   languageName: 'English',
   navigation: {
-    schedule: 'Schedule', gatherings: 'Events', retreats: 'Retreats', locations: 'Locations', about: 'About', contact: 'Contact', book: 'Book a class', menu: 'Open menu', close: 'Close menu',
+    schedule: 'Schedule', privateSessions: 'Private sessions', gatherings: 'Events', retreats: 'Retreats', locations: 'Locations', about: 'About', contact: 'Contact', book: 'Book a class', menu: 'Open menu', close: 'Close menu',
   },
   home: {
     heroEyebrow: 'Wandering Luna',
-    heroTitle: 'Yoga & community in Puerto Rico',
-    heroSupport: 'Rooted in nature. Connected through practice.',
-    heroDetail: 'Join a beach yoga class or community event. Ask Nicole about Reiki and private sessions.',
+    heroTitle: 'Find your grounding in Puerto Rico.',
+    heroSupport: 'Beach yoga, Reiki and private sessions with Nicole on the east coast.',
+    heroDetail: 'In Luquillo, practice where El Yunque meets the ocean.',
     heroCta: 'View the Schedule',
     heroCtaSecondary: 'Explore events',
     heroScroll: 'Scroll to explore',
     practiceEyebrow: 'What we practice',
     practiceTitle: 'Find your way to practice.',
     practiceIntro: 'Feel the ground beneath your feet. Listen to the waves between breaths. These small moments are a way back to the present.',
-    privateInquiry: 'Ask about Reiki, private yoga or a private group session',
+    privateInquiry: 'Explore private experiences',
     scheduleEyebrow: 'Find your next practice',
-    scheduleTitle: 'Weekly yoga in eastern Puerto Rico.',
+    scheduleTitle: 'Yoga and events on the east coast.',
     scheduleIntro: 'Explore where we practice and how to join a class.',
     schedulePlaceholder: 'Online reservations are coming soon. For now, reach out to Nicole on Instagram.',
     scheduleCta: 'View full schedule',
@@ -115,11 +116,11 @@ export const en: SiteContent = {
     aboutCta: 'Read more',
     gatheringsEyebrow: 'Events & gatherings',
     gatheringsTitle: 'Come together beyond the mat.',
-    gatheringsBody: 'Meet your neighbors at a moon circle, return for weekly yoga or bring Nicole an idea for a community workshop.',
+    gatheringsBody: 'Paddle out with friends, bring your journal or sit in a circle by the sea. Explore the different ways we gather.',
     gatheringsCta: 'Explore events and gatherings',
     retreatsEyebrow: 'Retreats',
     retreatsTitle: 'Step away. Come closer.',
-    retreatsBody: 'Restorative experiences designed around presence, landscape and community. A chance to step out of daily rhythm and return to something quieter.',
+    retreatsBody: 'What would it feel like to set aside a little more time for yourself? Get to know Nicole’s approach to retreats.',
     retreatsCta: 'Learn more',
     socialEyebrow: 'Stay close',
     socialTitle: 'Follow the journey.',
@@ -142,7 +143,7 @@ export const en: SiteContent = {
   ],
   practices: [
     { slug: 'schedule', label: 'Weekly Yoga', sublabel: 'Move. Breathe. Return.', image: '/photos/practice-yoga.webp', alt: imageAlt['practice-yoga'].en },
-    { slug: 'gatherings', label: 'Events & gatherings', sublabel: 'Moon circles and community events.', image: '/photos/practice-gatherings.webp', alt: imageAlt['practice-gatherings'].en },
+    { slug: 'gatherings', label: 'Events & gatherings', sublabel: 'Moon circles and community events.', image: '/photos/flower-cups.webp', alt: imageAlt['flower-cups'].en },
     { slug: 'retreats', label: 'Retreats', sublabel: 'Space to step away and reconnect.', image: '/photos/practice-retreats.webp', alt: imageAlt['practice-retreats'].en },
   ],
   footer: { note: 'Yoga, wellness and community events in eastern Puerto Rico.', links: 'Explore', follow: 'Stay close', rights: '\u00a9 Wandering Luna. Made with intention.' },
@@ -151,22 +152,22 @@ export const en: SiteContent = {
 export const es: SiteContent = {
   languageName: 'Espa\u00f1ol',
   navigation: {
-    schedule: 'Horario', gatherings: 'Eventos', retreats: 'Retiros', locations: 'Lugares', about: 'Sobre Nicole', contact: 'Contacto', book: 'Reserva una clase', menu: 'Abrir men\u00fa', close: 'Cerrar men\u00fa',
+    schedule: 'Horario', privateSessions: 'Sesiones privadas', gatherings: 'Eventos', retreats: 'Retiros', locations: 'Lugares', about: 'Sobre Nicole', contact: 'Contacto', book: 'Reserva una clase', menu: 'Abrir men\u00fa', close: 'Cerrar men\u00fa',
   },
   home: {
     heroEyebrow: 'Wandering Luna',
-    heroTitle: 'Yoga y comunidad en Puerto Rico',
-    heroSupport: 'Con los pies en la tierra, en conexión con la naturaleza.',
-    heroDetail: 'Participa en una clase de yoga en la playa o un evento comunitario. Pregúntale a Nicole por el Reiki y las sesiones privadas.',
+    heroTitle: 'Vuelve a tu centro en Puerto Rico.',
+    heroSupport: 'Yoga en la playa, Reiki y sesiones privadas con Nicole en la costa este.',
+    heroDetail: 'Practica en Luquillo, donde El Yunque se encuentra con el mar.',
     heroCta: 'Ver el horario',
     heroCtaSecondary: 'Ver eventos',
     heroScroll: 'Desliza para explorar',
     practiceEyebrow: 'Lo que practicamos',
     practiceTitle: 'Encuentra tu manera de practicar.',
     practiceIntro: 'Siente la tierra bajo los pies. Escucha las olas entre una respiración y otra. Son pequeños momentos que te traen de vuelta al presente.',
-    privateInquiry: 'Consulta sobre Reiki, yoga privado o una sesión para tu grupo',
+    privateInquiry: 'Explora las experiencias privadas',
     scheduleEyebrow: 'Encuentra tu pr\u00f3xima pr\u00e1ctica',
-    scheduleTitle: 'Yoga semanal en el este de Puerto Rico.',
+    scheduleTitle: 'Yoga y eventos en la costa este.',
     scheduleIntro: 'Conoce los lugares donde practicamos y cómo unirte a una clase.',
     schedulePlaceholder: 'Pronto podrás reservar en línea. Por ahora, escríbele a Nicole por Instagram.',
     scheduleCta: 'Ver horario completo',
@@ -179,11 +180,11 @@ export const es: SiteContent = {
     aboutCta: 'Leer m\u00e1s',
     gatheringsEyebrow: 'Eventos y encuentros',
     gatheringsTitle: 'Nos encontramos más allá del mat.',
-    gatheringsBody: 'Conoce a otras personas en un círculo de luna, vuelve al yoga semanal o propón un taller comunitario con Nicole.',
+    gatheringsBody: 'Sal a remar con amistades, trae tu diario o comparte en un círculo frente al mar. Descubre nuestras formas de reunirnos.',
     gatheringsCta: 'Explora eventos y encuentros',
     retreatsEyebrow: 'Retiros',
     retreatsTitle: 'Al\u00e9jate. Ac\u00e9rcate.',
-    retreatsBody: 'Experiencias restaurativas dise\u00f1adas alrededor de la presencia, el paisaje y la comunidad. Una oportunidad para salir del ritmo diario y volver a algo m\u00e1s tranquilo.',
+    retreatsBody: '¿Cómo sería dedicarte un poco más de tiempo? Conoce la propuesta de Nicole para los retiros.',
     retreatsCta: 'Saber m\u00e1s',
     socialEyebrow: 'Mantente cerca',
     socialTitle: 'Sigue el camino.',
@@ -206,7 +207,7 @@ export const es: SiteContent = {
   ],
   practices: [
     { slug: 'schedule', label: 'Yoga semanal', sublabel: 'Mu\u00e9vete. Respira. Regresa.', image: '/photos/practice-yoga.webp', alt: imageAlt['practice-yoga'].es },
-    { slug: 'gatherings', label: 'Eventos y encuentros', sublabel: 'Círculos de luna y eventos comunitarios.', image: '/photos/practice-gatherings.webp', alt: imageAlt['practice-gatherings'].es },
+    { slug: 'gatherings', label: 'Eventos y encuentros', sublabel: 'Círculos de luna y eventos comunitarios.', image: '/photos/flower-cups.webp', alt: imageAlt['flower-cups'].es },
     { slug: 'retreats', label: 'Retiros', sublabel: 'Espacio para alejarte y reconectar.', image: '/photos/practice-retreats.webp', alt: imageAlt['practice-retreats'].es },
   ],
   footer: { note: 'Yoga, bienestar y eventos comunitarios en el este de Puerto Rico.', links: 'Explora', follow: 'Mantente cerca', rights: '\u00a9 Wandering Luna. Hecho con intenci\u00f3n.' },

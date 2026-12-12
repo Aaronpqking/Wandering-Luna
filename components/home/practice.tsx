@@ -2,10 +2,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Locale, SiteContent } from '@/lib/content';
 import { localizedPath } from '@/lib/routes';
+import { secondaryContent } from '@/lib/secondary-content';
 import { SectionHeader } from '@/components/section-header';
 
 export function HomePractice({ locale, copy }: { locale: Locale; copy: SiteContent }) {
   const h = copy.home;
+  const sessions = secondaryContent[locale]['private-experiences'];
   return (
     <section className="bg-ivory px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
@@ -40,9 +42,15 @@ export function HomePractice({ locale, copy }: { locale: Locale; copy: SiteConte
             </Link>
           ))}
         </div>
-        <Link href={localizedPath(locale, 'contact')} className="mt-8 inline-flex min-h-12 items-center gap-3 font-semibold text-forest underline underline-offset-4">
-          {h.privateInquiry} <span aria-hidden="true">→</span>
-        </Link>
+        <section className="mt-8 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-forest p-8 text-ivory md:p-12">
+          <div className="max-w-xl">
+            <h3 className="font-display text-4xl">{sessions.title}</h3>
+            <p className="mt-3 leading-7 text-ivory/90">{sessions.intro}</p>
+          </div>
+          <Link href={localizedPath(locale, 'private-experiences')} className="inline-flex min-h-12 items-center gap-3 rounded-full bg-ivory px-6 py-3 text-sm font-semibold text-forest hover:bg-gold">
+            {h.privateInquiry} <span aria-hidden="true">→</span>
+          </Link>
+        </section>
       </div>
     </section>
   );

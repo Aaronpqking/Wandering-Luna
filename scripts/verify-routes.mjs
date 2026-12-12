@@ -9,6 +9,7 @@ const sameUrl = (actual, expected) => actual && new URL(actual).href === new URL
 const server = process.env.TEST_BASE_URL || 'http://localhost:3000';
 const pairs = [
   ['/en', '/es'], ['/en/schedule', '/es/horario'],
+  ['/en/private-experiences', '/es/experiencias-privadas'],
   ['/en/gatherings', '/es/encuentros'], ['/en/retreats', '/es/retiros'],
   ['/en/about', '/es/acerca'], ['/en/contact', '/es/contacto'], ['/en/locations', '/es/lugares'],
   ...['luquillo', 'palmas-del-mar', 'naguabo'].map((slug) => [`/en/locations/${slug}`, `/es/lugares/${slug}`]),
@@ -56,7 +57,7 @@ for (const pair of pairs) {
       assert.equal(tags(html, 'h1').length, 1, path + ' one H1');
       assert.ok(!html.includes('LocalBusiness'), path + ' no fabricated local schema');
     }
-    if (['gatherings', 'retreats', 'about', 'contact'].includes(semantic)) {
+    if (['private-experiences', 'gatherings', 'retreats', 'about', 'contact'].includes(semantic)) {
       assert.ok(html.includes(secondaryContent[locale][semantic].title), path + ' page dispatch');
       assert.ok(!html.includes('ready for the next layer') && !html.includes('lista para recibir'), path + ' no generic placeholder');
       assert.equal(tags(html, 'form').length, 0, path + ' no fabricated form');
@@ -70,6 +71,11 @@ for (const pair of pairs) {
       assert.match(html, locale === 'en' ? /beach/i : /playa/i);
     }
     if (semantic.startsWith('locations/')) assert.ok(!html.includes('<dl'), path + ' no empty venue details');
+    if (semantic === 'private-experiences') {
+      assert.equal(tags(html, 'figcaption').length, 3);
+      assert.equal(tags(html, 'iframe').length, 0);
+      assert.ok(html.includes(locale === 'en' ? 'bachelorette party' : 'despedida de soltera'));
+    }
     if (semantic === 'schedule') {
       const frames = tags(html, 'iframe');
       assert.equal(frames.length, schedulerUrl ? 1 : 0, 'Configured booking surface only');
@@ -91,11 +97,12 @@ for (const pair of pairs) {
     assert.ok(!html.includes('BUSINESS_FACT_REQUIRED'), `${path} internal marker hidden`);
     if (path === `/${locale}`) {
       const images = tags(html, 'img');
-      assert.equal(images.length, 10, 'original image assignments preserved');
-      const hero = images.find((tag) => tag.src.includes('hero.webp'));
+      assert.equal(images.length, 10);
+      assert.equal(new Set(images.map(tag => tag.src.split('&w=')[0])).size, 10, 'distinct homepage photos');
+      const hero = images.find((tag) => tag.src.includes('practice-gatherings.webp'));
       assert.ok(hero?.srcset.includes('/_next/image?'));
       assert.notEqual(hero.loading, 'lazy');
-      assert.ok(links.some((tag) => tag.rel === 'preload' && tag.as === 'image' && tag.imagesrcset?.includes('hero.webp')));
+      assert.ok(links.some((tag) => tag.rel === 'preload' && tag.as === 'image' && tag.imagesrcset?.includes('practice-gatherings.webp')));
       for (const img of images.filter((tag) => tag !== hero)) assert.equal(img.loading, 'lazy');
     }
     console.log(`PASS ${path} — 200, lang, switch, canonical, reciprocal hreflang, OG/Twitter, JSON-LD`);
@@ -116,6 +123,7 @@ for (const [path, status, destination] of [
 
 for (const path of [
   '/en/clases-en-linea', '/es/online-classes', '/en/online-classes/extra', '/es/clases-en-linea/extra', '/en/garbage', '/es/cualquier-cosa', '/en/locations/not-a-location', '/es/lugares/no-existe',
+  '/en/experiencias-privadas', '/es/private-experiences', '/en/private-experiences/extra',
   '/en/events/test', '/es/eventos/test', '/en/gatherings/test', '/es/encuentros/test',
   '/en/retreats/test', '/es/retiros/test', '/en/schedule/extra', '/es/horario/extra',
   '/en/locations/luquillo/extra', '/es/lugares/luquillo/extra',
@@ -151,7 +159,7 @@ const { html: robots } = await get('/robots.txt');
 assert.ok(robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`));
 console.log(`PASS sitemap.xml / robots.txt — ${entries.length} URLs, all route pairs and reciprocal alternates`);
 
-for (const name of ['hero', 'about-nicole', 'practice-yoga', 'practice-gatherings', 'practice-retreats', 'gatherings-night-circle', 'gatherings-candle', 'social-group']) {
+for (const name of ['flower-cups', 'meditation', 'stretch', 'portrait', 'seated', 'beach-class', 'sunset', 'hero', 'about-nicole', 'practice-yoga', 'practice-gatherings', 'practice-retreats', 'gatherings-night-circle', 'gatherings-candle', 'social-group']) {
   const response = await fetch(`${server}/_next/image?url=%2Fphotos%2F${name}.webp&w=640&q=85`, { headers: { accept: 'image/webp' }, signal: AbortSignal.timeout(30000) });
   assert.equal(response.status, 200, `${name} optimization`);
   assert.match(response.headers.get('content-type'), /^image\/webp/);

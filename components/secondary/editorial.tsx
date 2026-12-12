@@ -4,15 +4,15 @@ import type { ReactNode } from 'react';
 import type { Locale, LocationSlug } from '@/lib/routes';
 import { localizedPath, locationSlugs } from '@/lib/routes';
 import { secondaryContent, type EditorialCopy, type PageIntro } from '@/lib/secondary-content';
-import { imageAlt } from '@/lib/image-alt';
+import { captions, imageAlt } from '@/lib/image-alt';
 
 const actionClass = 'inline-flex min-h-12 items-center justify-center rounded-full bg-forest px-7 py-4 text-sm font-semibold text-ivory transition-colors hover:bg-night';
 
 export function PageHero({ page }: { page: PageIntro }) {
-  return <header className="bg-night px-5 pb-16 pt-36 text-ivory sm:px-8 sm:pb-20 sm:pt-44 lg:px-12">
+  return <header className="bg-gradient-to-br from-forest to-night px-5 pb-16 pt-36 text-ivory sm:px-8 sm:pb-20 sm:pt-44 lg:px-12">
     <div className="mx-auto max-w-7xl">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{page.eyebrow}</p>
-      <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.04] tracking-[-0.04em] sm:text-7xl">{page.title}</h1>
+      <h1 className="mt-6 max-w-4xl break-words font-display text-5xl leading-[1.04] tracking-[-0.04em] sm:text-7xl">{page.title}</h1>
       <p className="mt-7 max-w-2xl text-lg leading-8 text-ivory/80">{page.intro}</p>
     </div>
   </header>;
@@ -25,13 +25,13 @@ export function EditorialSection({ title, children, id }: { title: string; child
   </section>;
 }
 
-export function ImageTextSection({ locale, copy, photo, children, caption, imagePosition = "object-center", preload = false }: { locale: Locale; copy: EditorialCopy; photo: keyof typeof imageAlt; children?: ReactNode; caption?: string; imagePosition?: string; preload?: boolean }) {
+export function ImageTextSection({ locale, copy, photo, children, imagePosition = "object-center", preload = false }: { locale: Locale; copy: EditorialCopy; photo: keyof typeof captions; children?: ReactNode; imagePosition?: string; preload?: boolean }) {
   return <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-2 md:gap-16 lg:px-12">
     <figure>
       <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
         <Image src={`/photos/${photo}.webp`} alt={imageAlt[photo][locale]} fill quality={85} preload={preload} sizes="(min-width: 1280px) 560px, (min-width: 768px) 45vw, 100vw" className={`object-cover ${imagePosition}`} />
       </div>
-      <figcaption className="mt-4 max-w-lg text-xs leading-5 text-charcoal/65">{caption ?? secondaryContent[locale].shared.photoCaption}</figcaption>
+      <figcaption className="mt-4 max-w-lg text-xs leading-5 text-charcoal/65">{captions[photo][locale]}</figcaption>
     </figure>
     <div>
       <h2 className="font-display text-4xl leading-tight tracking-[-0.03em] text-forest sm:text-5xl">{copy.title}</h2>

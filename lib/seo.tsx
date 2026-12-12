@@ -4,8 +4,8 @@ import { secondaryMetadata } from './secondary-content';
 import { SITE_URL, social } from './site-config';
 
 export const metadataByLocale: Record<Locale, Metadata> = {
-  en: { title: 'Yoga, Wellness & Events in Puerto Rico | Wandering Luna', description: 'Find beach yoga in Luquillo, community events and retreats in eastern Puerto Rico. Ask Nicole about Reiki, private yoga or a session for your group.' },
-  es: { title: 'Yoga, bienestar y eventos en Puerto Rico | Wandering Luna', description: 'Descubre yoga en la playa de Luquillo, eventos y retiros en el este de Puerto Rico. Consulta con Nicole sobre Reiki, yoga privado y sesiones para grupos.' },
+  en: { title: 'Yoga, Wellness & Events in Puerto Rico | Wandering Luna', description: 'Join Nicole for beach yoga in Luquillo, moon circles and events in eastern Puerto Rico. Ask about Reiki, private yoga and group celebrations.' },
+  es: { title: 'Yoga, bienestar y eventos en Puerto Rico | Wandering Luna', description: 'Practica yoga con Nicole en la playa de Luquillo y descubre los círculos de luna y eventos del este de Puerto Rico. Consulta sobre Reiki y yoga privado en grupo.' },
 };
 
 export function localizedMetadata(locale: Locale, pathname = ''): Metadata {

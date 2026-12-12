@@ -6,7 +6,7 @@ export type EditorialCopy = { title: string; body: string };
 export type PageIntro = { eyebrow: string; title: string; intro: string; seo: PageSEO };
 export type VenueDetails = Partial<Record<'venue' | 'address' | 'directions' | 'parking' | 'whatToBring' | 'weatherNotes', string>>;
 export type LocationContent = PageIntro & { name: string; summary: string; practice: EditorialCopy; details?: VenueDetails };
-export type PublicPageKey = 'gatherings' | 'retreats' | 'about' | 'contact';
+export type PublicPageKey = 'private-experiences' | 'gatherings' | 'retreats' | 'about' | 'contact';
 export type OnlineClassesContent = PageIntro & {
   homeBody: string; homeCta: string; heroCta: string; value: EditorialCopy;
   howTitle: string; steps: readonly EditorialCopy[]; bookingTitle: string;
@@ -15,19 +15,22 @@ export type OnlineClassesContent = PageIntro & {
   finalTitle: string; finalBody: string; finalCta: string;
 };
 export type SecondaryContent = {
+  'private-experiences': PageIntro & {
+    services: readonly (EditorialCopy & { photo: 'flower-cups' | 'seated' | 'beach-class'; action: string })[];
+  };
   onlineClasses: OnlineClassesContent;
   gatherings: PageIntro & { introduction: EditorialCopy; meaningTitle: string; meaning: readonly EditorialCopy[]; community: EditorialCopy; retreatLink: string; upcoming: EditorialCopy };
   retreats: PageIntro & { introduction: EditorialCopy; philosophy: EditorialCopy; details: EditorialCopy; upcoming: EditorialCopy };
   about: PageIntro & { introduction: EditorialCopy; approachTitle: string; approach: readonly EditorialCopy[]; place: EditorialCopy };
-  contact: PageIntro & { reachOut: EditorialCopy; topicsTitle: string; topics: readonly (EditorialCopy & { path: 'schedule' | 'gatherings' | 'retreats'; label: string })[] };
-  publicShared: { instagramLabel: string; contactLabel: string; photoCaption: string; portraitCaption: string; retreatCaption: string; channelLabels: Record<'email' | 'phone' | 'whatsapp', string> };
+  contact: PageIntro & { reachOut: EditorialCopy; topicsTitle: string; topics: readonly (EditorialCopy & { path: 'private-experiences' | 'schedule' | 'gatherings' | 'retreats'; label: string })[] };
+  publicShared: { instagramLabel: string; contactLabel: string; channelLabels: Record<'email' | 'phone' | 'whatsapp', string> };
   schedule: PageIntro & { introduction: EditorialCopy; booking: EditorialCopy; stepsTitle: string; stepsIntro: string; steps: readonly EditorialCopy[] };
   locations: PageIntro & { sectionTitle: string; sectionIntro: string };
   places: Record<LocationSlug, LocationContent>;
   shared: {
     viewSchedule: string; exploreLocation: string; exploreLocations: string; allLocations: string;
     locationShortcuts: string; relatedLocations: string; instagram: string; bookingStatus: string;
-    expectations: EditorialCopy; cta: EditorialCopy; photoCaption: string;
+    expectations: EditorialCopy; cta: EditorialCopy;
     detailLabels: Record<keyof VenueDetails, string>;
   };
 };
@@ -103,13 +106,27 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "finalBody": "Explore the next opportunity to practice together online.",
   "finalCta": "Explore online booking"
 },
-"gatherings": {
+'private-experiences': {
+    eyebrow: 'Eastern Puerto Rico',
+    title: 'Private experiences',
+    intro: 'Take time for yourself with Reiki or one-on-one yoga, or plan a private yoga session for your group.',
+    seo: {
+      title: 'Private Yoga, Group Sessions & Reiki in Puerto Rico | Wandering Luna',
+      description: 'Ask Nicole about Reiki, one-on-one yoga and private group yoga for bachelorette parties and trips with friends in eastern Puerto Rico.',
+    },
+    services: [
+      { photo: 'flower-cups', title: 'Reiki', body: 'Looking for a quiet moment in a busy week? Ask Nicole what a Reiki session involves and share what would help you feel comfortable.', action: 'Ask about Reiki' },
+      { photo: 'seated', title: 'One-on-one yoga', body: 'Maybe you’re new to yoga, or there’s a pose you’d like to explore at your own pace. Tell Nicole where you’d like to begin.', action: 'Ask about private yoga' },
+      { photo: 'beach-class', title: 'Yoga for your group', body: 'Planning a bachelorette party, a girls’ trip or a family celebration? Bring everyone together for a private practice. Send Nicole your dates, group size and preferred location to discuss availability and pricing.', action: 'Plan a group session' },
+    ],
+  },
+  "gatherings": {
     "eyebrow": "Eastern Puerto Rico",
     "title": "Events and gatherings",
     "intro": "Join us for weekly practice, a moon circle or a special gathering along the coast.",
     "seo": {
       "title": "Community Events & Gatherings in Puerto Rico | Wandering Luna",
-      "description": "Explore weekly yoga, moon circles and community events in eastern Puerto Rico. Find upcoming announcements and share a workshop idea with Nicole."
+      "description": "Explore Yoga & Paddle, Fill Your Own Cup, vision boards and moon circles in eastern Puerto Rico. Check the schedule for upcoming events."
     },
     "introduction": {
       "title": "A place to return to.",
@@ -117,6 +134,9 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "meaningTitle": "Ways to gather",
     "meaning": [
+      { title: 'Yoga & Paddle', body: 'Take your practice from the mat to the water with yoga and paddling.' },
+      { title: 'Fill Your Own Cup', body: 'Set aside time for yourself in the company of others. Check the schedule for the theme of the next gathering.' },
+      { title: 'Vision Board & Journaling', body: 'What would you like to make room for? Explore your ideas in writing and collect images for a vision board.' },
       {
         "title": "Weekly yoga",
         "body": "Make movement part of your week. Check the schedule and confirm the meeting point for your class."
@@ -137,7 +157,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "upcoming": {
       "title": "Upcoming events",
-      "body": "No new event dates have been announced yet. Follow Nicole on Instagram for updates or get in touch to plan a collaboration."
+      "body": "Check the schedule for dates, meeting places and availability. If an event isn’t listed, ask Nicole about the next gathering."
     }
   },
   "retreats": {
@@ -150,15 +170,15 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "introduction": {
       "title": "Time to be here.",
-      "body": "A change of pace can open up a different way of paying attention. Wandering Luna’s vision for retreats centers on space for practice, connection with others and time outside the usual routine."
+      "body": "A retreat gives us time to notice the things we often rush past, from the first stretch of the morning to a conversation after practice."
     },
     "philosophy": {
       "title": "A slower rhythm for practice.",
-      "body": "Longer-form experiences offer room to stay with movement and breath, notice the place around us and let connection unfold. The intention is presence: time to practice, reflect and gather without fitting it all between the demands of an ordinary day."
+      "body": "Imagine finishing a practice without having to hurry away. Stay a little longer, listen to the sounds around you and make space for a conversation or a quiet moment alone."
     },
     "details": {
       "title": "The details come with the invitation.",
-      "body": "When a retreat is ready to share, its page will describe the experience, confirmed dates and location, what is included and how to reserve. Read those details before making plans; there are no retreat bookings available on this page."
+      "body": "Before planning a trip, check with Nicole about the location, dates, what’s included and how to reserve."
     },
     "upcoming": {
       "title": "The next retreat is still to come.",
@@ -168,32 +188,32 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "about": {
     "eyebrow": "The person behind Wandering Luna",
     "title": "Meet Nicole.",
-    "intro": "Movement, presence and community, with Puerto Rico as the setting for the practice.",
+    "intro": "From the beach in Luquillo to a circle of friends, Nicole brings people together on Puerto Rico’s east coast.",
     "seo": {
       "title": "About Wandering Luna & Nicole | Yoga in Puerto Rico",
       "description": "Meet Nicole, the person behind Wandering Luna. Explore an approach to yoga and gathering shaped by movement, presence, place and community in Puerto Rico."
     },
     "introduction": {
-      "title": "A practice with a human center.",
+      "title": "A practice at your pace.",
       "body": "Nicole brings people together for yoga and community events on Puerto Rico’s east coast. If you’d prefer a quieter setting, ask her about Reiki, one-on-one yoga or a private practice with your group."
     },
     "approachTitle": "The approach",
     "approach": [
       {
         "title": "Begin with movement",
-        "body": "Make space to notice the body and the breath. Practice is a chance to pay attention to the moment you are in."
+        "body": "Notice how you feel as you move. Try a smaller stretch or take another breath before you change positions."
       },
       {
         "title": "Stay present",
-        "body": "A pause can be part of the practice, too. Wandering Luna invites room for reflection alongside movement."
+        "body": "Listen for the waves or the breeze in the palms. Take a moment to rest whenever you need it."
       },
       {
         "title": "Gather in community",
-        "body": "Sharing a practice offers a point of connection. Weekly yoga and intentional gatherings bring people together around time, attention and presence."
+        "body": "Come on your own or bring a friend. A weekly class or moon circle can be a simple way to get to know your neighbors."
       }
     ],
     "place": {
-      "title": "A relationship with place.",
+      "title": "Where El Yunque meets the ocean.",
       "body": "In Luquillo, grounding can start with something as simple as feeling the sand shift under your feet. Nicole invites you to bring that same attention to the ground, the air and the people around you in Palmas del Mar and Naguabo."
     }
   },
@@ -211,6 +231,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "topicsTitle": "What brings you here?",
     "topics": [
+      { title: 'Plan a private session', body: 'Explore Reiki, individual yoga and classes for your group before you write to Nicole.', path: 'private-experiences', label: 'See private experiences' },
       {
         "title": "Find a practice",
         "body": (schedulerUrl ? "Explore the schedule and the three practice areas. Review session details and reserve on the schedule page, or ask about practice through Instagram." : "Explore the schedule and the three practice areas. Online reservations are not connected yet; you can ask about practice through Instagram."),
@@ -234,9 +255,6 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "publicShared": {
     "instagramLabel": "Connect on Instagram",
     "contactLabel": "Get in touch",
-    "photoCaption": "From a past Wandering Luna gathering.",
-    "portraitCaption": "Nicole, the person behind Wandering Luna.",
-    "retreatCaption": "From the Wandering Luna photo collection. Future retreat settings and details will be announced separately.",
     "channelLabels": {
       "email": "Email",
       "phone": "Phone",
@@ -247,7 +265,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
       eyebrow: 'Yoga · Eastern Puerto Rico', title: 'Find your next practice.',
       intro: 'Make room for movement, breath and a little time for yourself.',
       seo: { title: 'Yoga Schedule in Eastern Puerto Rico | Wandering Luna', description: (schedulerUrl ? "Explore yoga with Wandering Luna in Eastern Puerto Rico. Find practice areas, review session details and reserve your practice online." : 'Explore weekly yoga with Wandering Luna in Eastern Puerto Rico. Find practice areas and learn how online reservations will work when booking opens.') },
-      introduction: { title: 'A practice to return to.', body: 'Wandering Luna offers weekly yoga across Eastern Puerto Rico. Explore the areas below as you consider your next practice. Confirmed dates, times and meeting places will be shared with each offering.' },
+      introduction: { title: 'On the mat or by the water?', body: 'Browse weekly yoga and special events below. Check the date and meeting point before you book. For a session just for you or your group, contact Nicole first.' },
       booking: { title: 'Online reservations are on the way.', body: 'Booking will be handled through Acuity. Reservations are not open on this site yet. Visit Wandering Luna on Instagram for updates and questions about upcoming practices.' },
       stepsTitle: 'When online booking opens', stepsIntro: 'A simple path from choosing a practice to making time for it.',
       steps: [
@@ -275,22 +293,21 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
         intro: 'Palmas del Mar, in Humacao, is another setting for Wandering Luna’s practice community in eastern Puerto Rico.',
         summary: 'Discover Wandering Luna’s practice community in the Palmas del Mar area.',
         seo: { title: 'Yoga in Palmas del Mar, Puerto Rico | Wandering Luna', description: 'Explore yoga with Wandering Luna in the Palmas del Mar area of Humacao, Puerto Rico. Learn about the practice and visit the schedule for booking updates.' },
-        practice: { title: 'A pause in Palmas del Mar.', body: 'Wandering Luna has yoga offerings associated with Palmas del Mar. Explore the schedule as you plan a practice; the specific venue and confirmed details will be shared with each offering.' },
+        practice: { title: 'A pause in Palmas del Mar.', body: 'Give yourself a little time to arrive, spread out your mat and settle into the rhythm of your breath. Look for Palmas del Mar on the schedule.' },
       },
       naguabo: {
         name: 'Naguabo', eyebrow: 'Eastern Puerto Rico · Naguabo', title: 'Yoga in Naguabo, Puerto Rico',
-        intro: 'Naguabo is a municipality in eastern Puerto Rico and part of the area served by Wandering Luna’s yoga offerings.',
+        intro: 'Join Nicole for yoga in Naguabo on Puerto Rico’s east coast. Check the schedule for the next session.',
         summary: 'Find a connection to Wandering Luna’s yoga practice in the Naguabo area.',
         seo: { title: 'Yoga in Naguabo, Puerto Rico | Wandering Luna', description: 'Explore Wandering Luna’s yoga practice in the Naguabo area of eastern Puerto Rico. Learn what guides the practice and visit the schedule for booking information.' },
-        practice: { title: 'Return to presence in Naguabo.', body: 'Wandering Luna’s practice areas include Naguabo. Explore the schedule to learn about the reservation process; confirmed times and the exact meeting place will be provided with each offering.' },
+        practice: { title: 'A moment to slow down.', body: 'Take a breath between movements. Notice where your feet touch the ground. Check the schedule for a chance to practice with Nicole in Naguabo.' },
       },
     },
     shared: {
       viewSchedule: 'View schedule', exploreLocation: 'Explore', exploreLocations: 'Explore the locations', allLocations: 'All practice areas',
       locationShortcuts: 'Explore a practice area', relatedLocations: 'Keep exploring', instagram: 'Visit Wandering Luna on Instagram', bookingStatus: 'Booking updates',
-      expectations: { title: 'Movement. Breath. Presence.', body: 'Our practice makes room for movement, attention to the breath and time to be present. It is also a space for community: a moment to gather, connect and return to yourself.' },
+      expectations: { title: 'Before you head out', body: 'Check the meeting point, what to bring and any weather updates for your session. If you have questions, reach out to Nicole before leaving.' },
       cta: { title: 'Let your next practice begin here.', body: 'Explore the schedule and the path to booking with Wandering Luna.' },
-      photoCaption: 'A moment from Wandering Luna’s practice community. Meeting places are confirmed with each offering.',
       detailLabels: { venue: 'Venue', address: 'Address', directions: 'Getting there', parking: 'Parking', whatToBring: 'What to bring', weatherNotes: 'Weather notes' },
     },
   },
@@ -356,13 +373,27 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "finalBody": "Descubre la próxima oportunidad de compartir la práctica en línea.",
   "finalCta": "Explorar reservas en línea"
 },
-"gatherings": {
+'private-experiences': {
+    eyebrow: 'Este de Puerto Rico',
+    title: 'Experiencias privadas',
+    intro: 'Dedícate un rato con una sesión de Reiki o yoga individual, o planifica una clase privada para tu grupo.',
+    seo: {
+      title: 'Yoga privado, clases para grupos y Reiki en Puerto Rico | Wandering Luna',
+      description: 'Consulta con Nicole sobre Reiki, yoga individual y clases privadas para despedidas de soltera y viajes de amigas en el este de Puerto Rico.',
+    },
+    services: [
+      { photo: 'flower-cups', title: 'Reiki', body: '¿Buscas un momento de calma en una semana ajetreada? Pregúntale a Nicole cómo es una sesión de Reiki y cuéntale qué necesitas para sentirte a gusto.', action: 'Consultar sobre Reiki' },
+      { photo: 'seated', title: 'Yoga individual', body: 'Quizás sea tu primera vez en el mat o quieras explorar una postura a tu ritmo. Cuéntale a Nicole por dónde te gustaría empezar.', action: 'Consultar sobre yoga privado' },
+      { photo: 'beach-class', title: 'Yoga para tu grupo', body: '¿Organizas una despedida de soltera, un viaje de amigas o una celebración familiar? Compartan una práctica privada. Escríbele a Nicole con las fechas, el número de personas y el lugar que prefieren para consultar disponibilidad y precios.', action: 'Planificar una sesión en grupo' },
+    ],
+  },
+  "gatherings": {
     "eyebrow": "Este de Puerto Rico",
     "title": "Eventos y encuentros",
     "intro": "Acompáñanos en la práctica semanal, un círculo de luna o un encuentro especial en la costa.",
     "seo": {
       "title": "Eventos y encuentros en Puerto Rico | Wandering Luna",
-      "description": "Explora el yoga semanal, los círculos de luna y los eventos comunitarios en el este de Puerto Rico. Consulta las novedades y propón un taller con Nicole."
+      "description": "Descubre Yoga & Paddle, Fill Your Own Cup, tableros de sueños y círculos de luna en el este de Puerto Rico. Consulta las próximas fechas."
     },
     "introduction": {
       "title": "Un lugar al que volver.",
@@ -370,6 +401,9 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "meaningTitle": "Formas de encontrarnos",
     "meaning": [
+      { title: 'Yoga & Paddle', body: 'Del mat al agua. Combina una práctica de yoga con un rato de remo.' },
+      { title: 'Fill Your Own Cup', body: 'Regálate un rato para ti en compañía de otras personas. Consulta el horario para conocer el tema del próximo encuentro.' },
+      { title: 'Vision board y escritura', body: '¿A qué te gustaría dedicarle más tiempo? Escribe tus ideas y reúne imágenes para crear un tablero de sueños.' },
       {
         "title": "Yoga semanal",
         "body": "Haz del movimiento parte de tu semana. Consulta el horario y confirma el punto de encuentro de tu clase."
@@ -390,7 +424,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "upcoming": {
       "title": "Próximos eventos",
-      "body": "Aún no hay nuevas fechas anunciadas. Sigue a Nicole en Instagram para enterarte o escríbele para proponer una colaboración."
+      "body": "Consulta las fechas, los puntos de encuentro y la disponibilidad en el horario. Si no ves el evento que buscas, pregúntale a Nicole por el próximo encuentro."
     }
   },
   "retreats": {
@@ -403,15 +437,15 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "introduction": {
       "title": "Tiempo para estar aquí.",
-      "body": "Cambiar de ritmo puede abrir otra manera de prestar atención. La visión de Wandering Luna para los retiros parte de hacer espacio para practicar, conectar con otras personas y salir por un momento de la rutina."
+      "body": "En un retiro hay tiempo para disfrutar lo que a veces pasa de prisa, desde el primer estiramiento del día hasta una conversación después de la práctica."
     },
     "philosophy": {
       "title": "Otro ritmo para la práctica.",
-      "body": "Las experiencias con más tiempo permiten detenernos en el movimiento y la respiración, observar el entorno y compartir sin prisa. La intención es estar presentes: practicar, reflexionar y reunirnos sin acomodarlo todo entre las exigencias del día a día."
+      "body": "Imagina terminar una práctica sin tener que salir corriendo. Quédate un poco más, escucha lo que te rodea y disfruta de una conversación o de un rato a solas."
     },
     "details": {
       "title": "Los detalles llegan con la invitación.",
-      "body": "Cuando haya un retiro listo para compartir, su página describirá la experiencia, las fechas y el lugar confirmados, lo que incluye y cómo reservar. Revisa esa información antes de hacer planes; esta página todavía no ofrece reservas de retiros."
+      "body": "Antes de planificar tu viaje, consulta con Nicole las fechas, el lugar, qué incluye el retiro y cómo reservar."
     },
     "upcoming": {
       "title": "El próximo retiro está por venir.",
@@ -421,32 +455,32 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "about": {
     "eyebrow": "La persona detrás de Wandering Luna",
     "title": "Conoce a Nicole.",
-    "intro": "Movimiento, presencia y comunidad, con Puerto Rico como entorno de la práctica.",
+    "intro": "Desde la playa de Luquillo hasta un círculo de amistades, Nicole reúne a la comunidad en la costa este de Puerto Rico.",
     "seo": {
       "title": "Sobre Wandering Luna y Nicole | Yoga en Puerto Rico",
       "description": "Conoce a Nicole, la persona detrás de Wandering Luna. Descubre una manera de practicar yoga y reunirnos desde el movimiento, la presencia y la comunidad en Puerto Rico."
     },
     "introduction": {
-      "title": "Una práctica que nace de la conexión.",
+      "title": "Una práctica a tu ritmo.",
       "body": "Nicole reúne a la gente para practicar yoga y compartir en eventos comunitarios en la costa este de Puerto Rico. Si prefieres un espacio más íntimo, pregúntale por el Reiki, el yoga individual o una práctica privada con tu grupo."
     },
     "approachTitle": "Nuestra manera de practicar",
     "approach": [
       {
         "title": "Comenzar con el movimiento",
-        "body": "Hacer espacio para observar el cuerpo y la respiración. La práctica es una oportunidad de prestar atención al momento que estás viviendo."
+        "body": "Observa cómo te sientes al moverte. Prueba un estiramiento más suave o respira una vez más antes de cambiar de postura."
       },
       {
         "title": "Estar presentes",
-        "body": "La pausa también forma parte de la práctica. Wandering Luna invita a darle espacio a la reflexión junto al movimiento."
+        "body": "Escucha las olas o la brisa entre las palmeras. Tómate un momento para descansar cuando lo necesites."
       },
       {
         "title": "Reunirnos en comunidad",
-        "body": "Compartir una práctica crea un punto de conexión. El yoga semanal y los encuentros con intención nos reúnen en torno al tiempo, la atención y la presencia."
+        "body": "Ven por tu cuenta o con alguien más. Una clase semanal o un círculo de luna puede ser una forma sencilla de conocer a tus vecinos."
       }
     ],
     "place": {
-      "title": "Una relación con el lugar.",
+      "title": "Donde El Yunque se encuentra con el mar.",
       "body": "En Luquillo, sentir cómo se mueve la arena bajo los pies puede ayudarte a volver al presente. En Palmas del Mar y Naguabo, Nicole te invita a prestar esa misma atención al suelo que te sostiene, al aire y a quienes practican contigo."
     }
   },
@@ -464,6 +498,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "topicsTitle": "¿Qué te gustaría explorar?",
     "topics": [
+      { title: 'Planifica una sesión privada', body: 'Conoce las opciones de Reiki, yoga individual y clases para tu grupo antes de escribirle a Nicole.', path: 'private-experiences', label: 'Ver experiencias privadas' },
       {
         "title": "Encontrar una práctica",
         "body": (schedulerUrl ? "Explora el horario y las tres áreas de práctica. Revisa los detalles de cada sesión y reserva desde el horario, o consulta sobre la práctica por Instagram." : "Explora el horario y las tres áreas de práctica. Las reservas en línea todavía no están conectadas; puedes consultar sobre la práctica por Instagram."),
@@ -487,9 +522,6 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "publicShared": {
     "instagramLabel": "Conecta por Instagram",
     "contactLabel": "Escríbenos",
-    "photoCaption": "De un encuentro anterior de Wandering Luna.",
-    "portraitCaption": "Nicole, la persona detrás de Wandering Luna.",
-    "retreatCaption": "De la colección de fotos de Wandering Luna. Los lugares y detalles de futuros retiros se anunciarán por separado.",
     "channelLabels": {
       "email": "Correo electrónico",
       "phone": "Teléfono",
@@ -500,7 +532,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
       eyebrow: 'Yoga · Este de Puerto Rico', title: 'Encuentra tu próxima práctica.',
       intro: 'Haz espacio para moverte, respirar y dedicarte un momento.',
       seo: { title: 'Horario de Yoga en el Este de Puerto Rico | Wandering Luna', description: (schedulerUrl ? "Conoce la práctica de yoga de Wandering Luna en el este de Puerto Rico. Explora las áreas, revisa los detalles y reserva tu práctica en línea." : 'Conoce la práctica semanal de yoga de Wandering Luna en el este de Puerto Rico. Explora las áreas y cómo reservarás cuando se habiliten las reservas en línea.') },
-      introduction: { title: 'Una práctica a la que puedes volver.', body: 'Wandering Luna ofrece yoga semanal en el este de Puerto Rico. Explora las áreas a continuación para encontrar tu próxima práctica. Las fechas, los horarios y los puntos de encuentro confirmados se compartirán con cada actividad.' },
+      introduction: { title: '¿En el mat o junto al mar?', body: 'Explora las clases semanales y los eventos especiales. Confirma la fecha y el punto de encuentro antes de reservar. Para una sesión individual o en grupo, escríbele primero a Nicole.' },
       booking: { title: 'Pronto podrás reservar en línea.', body: 'Las reservas se gestionarán a través de Acuity. Todavía no se pueden hacer reservas desde este sitio. Visita a Wandering Luna en Instagram para conocer las novedades y consultar sobre las próximas prácticas.' },
       stepsTitle: 'Cuando se habiliten las reservas', stepsIntro: 'Un proceso sencillo para elegir tu práctica y hacerle espacio en tu día.',
       steps: [
@@ -528,22 +560,21 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
         intro: 'Palmas del Mar, en Humacao, es otra de las áreas que reúne a la comunidad de práctica de Wandering Luna en el este de Puerto Rico.',
         summary: 'Conoce la comunidad de práctica de Wandering Luna en el área de Palmas del Mar.',
         seo: { title: 'Yoga en Palmas del Mar, Puerto Rico | Wandering Luna', description: 'Explora el yoga de Wandering Luna en el área de Palmas del Mar, en Humacao, Puerto Rico. Conoce la práctica y consulta las novedades sobre las reservas.' },
-        practice: { title: 'Una pausa en Palmas del Mar.', body: 'Wandering Luna ofrece yoga en el área de Palmas del Mar. Explora el horario para planificar tu práctica. El lugar específico y los detalles confirmados se compartirán con cada actividad.' },
+        practice: { title: 'Una pausa en Palmas del Mar.', body: 'Llega con calma, extiende tu mat y escucha el ritmo de tu respiración. Busca Palmas del Mar en el horario.' },
       },
       naguabo: {
         name: 'Naguabo', eyebrow: 'Este de Puerto Rico · Naguabo', title: 'Yoga en Naguabo, Puerto Rico',
-        intro: 'Naguabo es un municipio del este de Puerto Rico y forma parte de las áreas donde Wandering Luna ofrece yoga.',
+        intro: 'Practica yoga con Nicole en Naguabo, en la costa este de Puerto Rico. Consulta el horario para encontrar la próxima sesión.',
         summary: 'Conecta con la práctica de yoga de Wandering Luna en el área de Naguabo.',
         seo: { title: 'Yoga en Naguabo, Puerto Rico | Wandering Luna', description: 'Explora la práctica de yoga de Wandering Luna en el área de Naguabo, en el este de Puerto Rico. Conoce su enfoque y consulta la información sobre las reservas.' },
-        practice: { title: 'Vuelve al presente en Naguabo.', body: 'Naguabo forma parte de las áreas de práctica de Wandering Luna. Explora el horario para conocer el proceso de reserva. Cada actividad incluirá la hora confirmada y el punto de encuentro específico.' },
+        practice: { title: 'Un momento para bajar el ritmo.', body: 'Haz una pausa entre movimientos. Siente el suelo bajo los pies. Consulta el horario para practicar con Nicole en Naguabo.' },
       },
     },
     shared: {
       viewSchedule: 'Ver horario', exploreLocation: 'Explorar', exploreLocations: 'Explora los lugares', allLocations: 'Todas las áreas de práctica',
       locationShortcuts: 'Explora un área de práctica', relatedLocations: 'Sigue explorando', instagram: 'Visita a Wandering Luna en Instagram', bookingStatus: 'Novedades sobre las reservas',
-      expectations: { title: 'Movimiento. Respiración. Presencia.', body: 'Nuestra práctica abre espacio para el movimiento, la atención a la respiración y el momento presente. También es un espacio de comunidad: una oportunidad para reunirnos, conectar y volver a nosotros mismos.' },
+      expectations: { title: 'Antes de salir', body: 'Revisa el punto de encuentro, qué llevar y cualquier aviso sobre el tiempo. Si tienes dudas, escríbele a Nicole antes de salir.' },
       cta: { title: 'Tu próxima práctica comienza aquí.', body: 'Explora el horario y conoce cómo reservar con Wandering Luna.' },
-      photoCaption: 'Un momento de la comunidad de práctica de Wandering Luna. El punto de encuentro se confirma con cada actividad.',
       detailLabels: { venue: 'Lugar', address: 'Dirección', directions: 'Cómo llegar', parking: 'Estacionamiento', whatToBring: 'Qué traer', weatherNotes: 'Información sobre el tiempo' },
     },
   },
@@ -552,7 +583,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
 /** Semantic path only; callers first validate the locale URL via resolveRoute. */
 export function secondaryMetadata(locale: Locale, semanticPath: string): PageSEO | undefined {
   const copy = secondaryContent[locale];
-  if (semanticPath === 'gatherings' || semanticPath === 'retreats' || semanticPath === 'about' || semanticPath === 'contact') return copy[semanticPath].seo;
+  if (semanticPath === 'private-experiences' || semanticPath === 'gatherings' || semanticPath === 'retreats' || semanticPath === 'about' || semanticPath === 'contact') return copy[semanticPath].seo;
   if (semanticPath === 'schedule') return copy.schedule.seo;
   if (semanticPath === 'locations') return copy.locations.seo;
   if (semanticPath.startsWith('locations/')) return copy.places[semanticPath.slice(10) as LocationSlug]?.seo;

@@ -1,6 +1,6 @@
 # Wandering Luna
 
-A bilingual foundation for Wandering Luna's yoga, ritual, gatherings and retreat presence in Eastern Puerto Rico. The approved homepage design, section order and supplied photography are preserved. All primary V1 destinations now have deliberate bilingual content: Schedule, Locations and three location details, Gatherings, Retreats, About and Contact.
+A bilingual foundation for Wandering Luna's yoga, ritual, gatherings and retreat presence in Eastern Puerto Rico. The approved homepage design, section order and supplied photography are preserved. All primary V1 destinations now have deliberate bilingual content: Schedule, Private Experiences, Locations and three location details, Gatherings, Retreats, About and Contact.
 
 ## Stack and development
 
@@ -22,7 +22,7 @@ npm run verify:routes
 
 ## V1 architecture and routing
 
-`lib/content.ts` owns homepage and navigation copy; `lib/secondary-content.ts` owns typed EN/ES secondary pages, optional venue details, CTAs and unique SEO content. `lib/routes.ts` is the authority for route translation, allowed routes, static generation, the language switcher and publication status. The sitemap contains 21 URLs: the neutral entry and all 10 valid destinations in each language. All current V1 pages are indexable, including Contact because it contains inquiry guidance and meaningful navigation as well as the confirmed Instagram channel. No dynamic event or retreat detail routes are published. `lib/seo.tsx` uses the same authority for canonical URLs, en/es/x-default alternates, OpenGraph, Twitter and Organization JSON-LD.
+`lib/content.ts` owns homepage and navigation copy; `lib/secondary-content.ts` owns typed EN/ES secondary pages, optional venue details, CTAs and unique SEO content. `lib/routes.ts` is the authority for route translation, allowed routes, static generation, the language switcher and publication status. The sitemap contains 23 URLs including the neutral entry and all 11 valid destinations in each language. All current V1 pages are indexable, including Contact because it contains inquiry guidance and meaningful navigation as well as the confirmed Instagram channel. No dynamic event or retreat detail routes are published. `lib/seo.tsx` uses the same authority for canonical URLs, en/es/x-default alternates, OpenGraph, Twitter and Organization JSON-LD.
 
 | English | Spanish |
 | --- | --- |
@@ -57,7 +57,7 @@ Copy `.env.example` to `.env.local` for local configuration:
 
 `lib/site-config.ts` is the only site-origin and social-URL authority. **Required for production:** set `NEXT_PUBLIC_SITE_URL` in both the appropriate Vercel production and preview environment scopes **before building** and rebuild after changes. Its localhost fallback is for development; it is not a production business fact. Use the same site URL when running validation against a configured build. Instagram is the confirmed `@wandering_luna_` handle. The homepage lazily embeds the supplied public post `DX4RTARjoxj`, with an always-visible direct post link if Instagram is blocked or unavailable. The embed is served by Instagram and may use its cookies. This is a featured post, not an automatically updating feed; adding a full feed requires account-authorized integration or a supplied feed-widget embed. No Instagram access tokens, scraper, or new package was added.
 
-The homepage uses eight real Wandering Luna photographs selected from the 23 uploaded assets. All served images in `public/photos/` are genuine WebP files; stock sources were removed. The original-resolution WebP collection is in `assets/wandering-luna-webp/`, and [photo sources](docs/photo-sources.json) maps each section to its upload. Next/Vercel generates responsive delivery at quality 85; the hero is preloaded and other images load lazily. Bilingual alt text lives in `lib/image-alt.ts`. Image containers retain their aspect ratios, with crop positions adjusted for the uploaded portraits.
+The homepage uses ten distinct Wandering Luna photographs selected from the 23 uploaded assets. All served images in `public/photos/` are genuine WebP files; stock sources were removed. The original-resolution WebP collection is in `assets/wandering-luna-webp/`, and [photo sources](docs/photo-sources.json) maps each public file to its upload. Next/Vercel generates responsive delivery at quality 85; the hero is preloaded and other images load lazily. Bilingual alt text lives in `lib/image-alt.ts`. Image containers retain their aspect ratios, with crop positions adjusted for the uploaded portraits.
 
 ## BUSINESS_FACT_REQUIRED
 
@@ -111,19 +111,10 @@ Vercel Production builds. Local builds retain localhost fallback. Set Production
 the same canonical authority. Update the environment when the owned domain
 changes. Use [the Acuity input sheet](docs/acuity-input-sheet.md) before activation.
 
-Stage 4.2 records the owner's September 15, 2026 account observation: admin
-access is available, but the trial expired November 26, 2022 and public scheduling
-is blocked. Keep Production's scheduler unconfigured until reactivation and
-operating settings are confirmed. See [the Stage 4.2 report](docs/stage4-2-report.md).
-
-Stage 4.3 confirms the branded public link `https://wandering-luna-schedule.as.me/`
-and iframe src `https://app.acuityscheduling.com/schedule.php?owner=27665077&ref=embedded_csp`.
-The existing parser and wrapper support both without application changes. Use the
-exact iframe src for the authorized Preview; the direct-open recovery link retains
-the same URL. The expired trial and legacy account configuration remain external
-transaction blockers. See [the current operating model](docs/acuity-operating-model.md)
-and [Stage 4.3 acceptance report](docs/stage4-3-report.md).
-
+The current general scheduler is `https://app.acuityscheduling.com/schedule.php?owner=40415346`.
+Stage 4.2 through 4.4 reports describe a retired account. Keep private yoga, Reiki
+and group requests on the localized Contact path. Acuity manages availability
+and reservations for published events.
 
 ### Paused online classes and retired location
 
