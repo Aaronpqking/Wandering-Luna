@@ -18,7 +18,8 @@ export function HomeHero({ locale, copy }: { locale: Locale; copy: SiteContent }
           sizes="100vw"
           className="object-cover object-[50%_40%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/55 to-night/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/30" />
       </div>
       <div className="relative flex min-h-[100svh] flex-col justify-end px-5 pt-32 pb-24 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24">
         <div className="mx-auto w-full max-w-7xl">
