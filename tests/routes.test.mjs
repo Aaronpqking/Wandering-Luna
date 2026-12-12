@@ -5,13 +5,13 @@ import { alternatePath, localizedPath, resolveRoute } from '../lib/routes.ts';
 // Expected pairs are deliberately independent of the implementation's route map.
 const pairs = [
   ['/en', '/es'],
-  ['/en/schedule', '/es/horario'], ['/en/online-classes', '/es/clases-en-linea'],
+  ['/en/schedule', '/es/horario'],
   ['/en/gatherings', '/es/encuentros'],
   ['/en/retreats', '/es/retiros'],
   ['/en/about', '/es/acerca'],
   ['/en/contact', '/es/contacto'],
   ['/en/locations', '/es/lugares'],
-  ...['luquillo', 'palmas-del-mar', 'rio-grande', 'naguabo'].map((slug) => [`/en/locations/${slug}`, `/es/lugares/${slug}`]),
+  ...['luquillo', 'palmas-del-mar', 'naguabo'].map((slug) => [`/en/locations/${slug}`, `/es/lugares/${slug}`]),
 ];
 
 for (const [en, es] of pairs) {

@@ -18,7 +18,7 @@ export function HomeRetreats({ locale, copy }: { locale: Locale; copy: SiteConte
             sizes="(min-width: 1376px) 1280px, (min-width: 1024px) calc(100vw - 96px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
             className="object-cover object-[50%_65%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-night/60 via-night/10 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 lg:p-14">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">{h.retreatsEyebrow}</p>
             <h2 className="mt-4 max-w-2xl font-display text-4xl leading-[1.05] tracking-[-0.04em] text-ivory sm:text-5xl lg:text-6xl">

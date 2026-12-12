@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { contentByLocale } from '@/lib/content';
 import { isLocale, localizedPath, resolveRoute, supportedPaths } from '@/lib/routes';
 import { localizedMetadata, OrganizationJsonLd } from '@/lib/seo';
-import { OnlineClassesPage } from '@/components/secondary/online-classes';
 import { PublicPage } from '@/components/secondary/public-pages';
 import { SchedulePage, LocationsPage, LocationPage } from '@/components/secondary/pages';
 import type { LocationSlug } from '@/lib/routes';
@@ -38,7 +37,6 @@ export default async function LocalizedPage({ params }: { params: Promise<Params
     <>
       <OrganizationJsonLd locale={locale} />
       {key === 'home' ? <HomePage locale={locale} copy={copy} />
-        : key === 'online-classes' ? <OnlineClassesPage locale={locale} />
         : key === 'schedule' ? <SchedulePage locale={locale} />
         : key === 'locations' ? <LocationsPage locale={locale} />
         : key === 'location' ? <LocationPage locale={locale} slug={segments[1] as LocationSlug} />

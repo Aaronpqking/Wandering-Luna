@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { indexablePaths, isIndexablePath, locationSlugs, localizedPath, resolveRoute, alternatePath, supportedPaths } from '../lib/routes.ts';
 import { secondaryContent, secondaryMetadata, visibleVenueDetails } from '../lib/secondary-content.ts';
 
-const completed = ['online-classes', 'schedule', 'gatherings', 'retreats', 'about', 'contact', 'locations', ...locationSlugs.map(slug => `locations/${slug}`)];
+const completed = ['schedule', 'gatherings', 'retreats', 'about', 'contact', 'locations', ...locationSlugs.map(slug => `locations/${slug}`)];
 test('publication permits only completed semantic routes', () => {
   assert.deepEqual(indexablePaths, supportedPaths);
-  assert.equal(indexablePaths.length * 2 + 1, 25);
+  assert.equal(indexablePaths.length * 2 + 1, 21);
   for (const path of ['gatherings', 'retreats', 'about', 'contact']) {
     assert.ok(resolveRoute('en', [path]));
     assert.equal(isIndexablePath(path), true);
   }
-  for (const path of ['garbage', 'locations/fake', 'locations/luquillo/extra', 'horario', 'events/test', 'gatherings/future', 'retreats/future', 'about/extra', 'contact/extra']) assert.equal(isIndexablePath(path), false);
+  for (const path of ['online-classes', 'locations/rio-grande', 'garbage', 'locations/fake', 'locations/luquillo/extra', 'horario', 'events/test', 'gatherings/future', 'retreats/future', 'about/extra', 'contact/extra']) assert.equal(isIndexablePath(path), false);
 });
 for (const locale of ['en','es']) {
   test(`${locale}: completed metadata is unique and authored`, () => {

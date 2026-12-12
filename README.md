@@ -1,6 +1,6 @@
 # Wandering Luna
 
-A bilingual foundation for Wandering Luna's yoga, ritual, gatherings and retreat presence in Eastern Puerto Rico. The approved homepage design, section order and supplied photography are preserved. All primary V1 destinations now have deliberate bilingual content: Schedule, Locations and four location details, Gatherings, Retreats, About and Contact.
+A bilingual foundation for Wandering Luna's yoga, ritual, gatherings and retreat presence in Eastern Puerto Rico. The approved homepage design, section order and supplied photography are preserved. All primary V1 destinations now have deliberate bilingual content: Schedule, Locations and three location details, Gatherings, Retreats, About and Contact.
 
 ## Stack and development
 
@@ -22,20 +22,19 @@ npm run verify:routes
 
 ## V1 architecture and routing
 
-`lib/content.ts` owns homepage and navigation copy; `lib/secondary-content.ts` owns typed EN/ES secondary pages, optional venue details, CTAs and unique SEO content. `lib/routes.ts` is the authority for route translation, allowed routes, static generation, the language switcher and publication status. The sitemap contains 25 URLs: the neutral entry and all 12 valid destinations in each language. All current V1 pages are indexable, including Contact because it contains inquiry guidance and meaningful navigation as well as the confirmed Instagram channel. No dynamic event or retreat detail routes are published. `lib/seo.tsx` uses the same authority for canonical URLs, en/es/x-default alternates, OpenGraph, Twitter and Organization JSON-LD.
+`lib/content.ts` owns homepage and navigation copy; `lib/secondary-content.ts` owns typed EN/ES secondary pages, optional venue details, CTAs and unique SEO content. `lib/routes.ts` is the authority for route translation, allowed routes, static generation, the language switcher and publication status. The sitemap contains 21 URLs: the neutral entry and all 10 valid destinations in each language. All current V1 pages are indexable, including Contact because it contains inquiry guidance and meaningful navigation as well as the confirmed Instagram channel. No dynamic event or retreat detail routes are published. `lib/seo.tsx` uses the same authority for canonical URLs, en/es/x-default alternates, OpenGraph, Twitter and Organization JSON-LD.
 
 | English | Spanish |
 | --- | --- |
 | `/en` | `/es` |
 | `/en/schedule` | `/es/horario` |
-| `/en/online-classes` | `/es/clases-en-linea` |
 | `/en/gatherings` | `/es/encuentros` |
 | `/en/retreats` | `/es/retiros` |
 | `/en/about` | `/es/acerca` |
 | `/en/contact` | `/es/contacto` |
 | `/en/locations` | `/es/lugares` |
 
-Location detail routes append one of `luquillo`, `palmas-del-mar`, `rio-grande`, or `naguabo` to the localized location index. Only these four location slugs render. Unknown paths, wrong-language aliases, extra segments, and all unconfirmed event/gathering/retreat detail slugs return HTTP 404.
+Location detail routes append one of `luquillo`, `palmas-del-mar`, or `naguabo` to the localized location index. Only these three location slugs render. Unknown paths, wrong-language aliases, extra segments, and all unconfirmed event/gathering/retreat detail slugs return HTTP 404.
 
 `/` remains a neutral English/Español chooser without browser-language redirection. `app/(entry)/layout.tsx` and `app/[locale]/layout.tsx` are separate root layouts. The latter awaits route params and renders the document language on the server. Crossing root layouts performs a full page navigation, as Next documents. There is no client-side mutation of `html.lang`.
 
@@ -65,7 +64,7 @@ The homepage uses eight real Wandering Luna photographs selected from the 23 upl
 These markers are internal documentation/comments and must never appear in public copy:
 
 - Confirm the owned production domain and configure `NEXT_PUBLIC_SITE_URL` before launch.
-- Confirm exact venues, addresses, access instructions, environmental features and operational details for all four locations.
+- Confirm exact venues, addresses, access instructions, environmental features and operational details for all three locations.
 - Confirm class schedules, availability, event/retreat slugs, dates, prices and booking details before adding data or connecting Acuity.
 - Confirm which offerings accept ATH Móvil before extending the preserved payment note.
 - Instagram is the confirmed contact channel. Add email, phone or WhatsApp only after confirmation in `lib/site-config.ts`; absent channels render nothing. Confirm Nicole’s personal story, training, certifications and teaching history before extending the About page. No credentials are currently claimed.
@@ -126,31 +125,8 @@ transaction blockers. See [the current operating model](docs/acuity-operating-mo
 and [Stage 4.3 acceptance report](docs/stage4-3-report.md).
 
 
-### Live online classes
+### Paused online classes and retired location
 
-Online Classes is a bilingual editorial offering at `/en/online-classes` and
-`/es/clases-en-linea`; `/online-classes` redirects to the English canonical page.
-Navigation, a homepage section and the footer lead to it. See
-[implementation and activation handoff](docs/online-classes-report.md).
+The site temporarily redirects online class links to Schedule in the corresponding language (307). Online class components and tests remain available for later use. Setting the online scheduler URL alone does not restore the pages. The general Acuity scheduler remains independent.
 
-`NEXT_PUBLIC_ACUITY_ONLINE_CLASSES_URL` is the single online-booking configuration
-point in `lib/acuity.ts` (`bookingConfig['online-classes']`). Set it only to the
-owner-reviewed public online-only Acuity scheduler src. Leave it blank until
-online offerings, payment policy and private joining-instruction delivery are
-ready. Invalid/missing values show Coming Soon, with no iframe or Acuity script;
-the general scheduler value is never used as a substitute. Rebuild after changing
-public variables. Changing classes within the selected Acuity catalog then needs
-no website content edits or redeploys.
-
-The existing AcuityEmbed handles online context, localized titles, native lazy
-loading and direct recovery. Online frames mount after hydration to observe fast
-loads; a server-rendered direct link works without JavaScript. Acuity owns the
-catalog, transactions and meeting-link delivery; meeting/video URLs never belong
-in this variable or public website content. No provider or live classes are assumed.
-
-No analytics vendor is currently installed. `lib/analytics.ts` dispatches
-`wandering-luna:analytics` CustomEvents with event name, language, fixed source and
-CTA location only. Connect an approved analytics adapter to that event boundary
-when collection is authorized/configured. Nothing is transmitted or persisted by
-this utility. `online_classes_booking_loaded` means iframe load, not booking
-success, availability or payment. No cross-origin transaction telemetry is claimed.
+Old Río Grande links permanently redirect to the localized Locations index (308).

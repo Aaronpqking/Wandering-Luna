@@ -27,7 +27,7 @@ export function HomePractice({ locale, copy }: { locale: Locale; copy: SiteConte
                   sizes="(min-width: 1376px) 411px, (min-width: 1024px) calc((100vw - 144px) / 3), (min-width: 768px) calc((100vw - 112px) / 3), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-night/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-night/95 via-night/30 to-transparent" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-gold">

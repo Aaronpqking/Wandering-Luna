@@ -57,7 +57,7 @@ export function CTASection({ locale, copy: customCopy, action }: { locale: Local
 
 export function LocationLinks({ locale, exclude, compact = false }: { locale: Locale; exclude?: LocationSlug; compact?: boolean }) {
   const copy = secondaryContent[locale];
-  return <ul className={compact ? 'grid gap-x-10 sm:grid-cols-2' : ''}>
+  return <ul className={compact ? 'grid gap-x-10 md:grid-cols-3' : ''}>
     {locationSlugs.filter(slug => slug !== exclude).map(slug => <li key={slug} className="border-b border-forest/20">
       <Link href={localizedPath(locale, `locations/${slug}`)} className="group flex min-h-16 items-center justify-between gap-6 py-7">
         <div><h3 className="font-display text-3xl text-forest sm:text-4xl">{copy.places[slug].name}</h3>{!compact && <p className="mt-3 max-w-2xl text-base leading-7 text-charcoal/75">{copy.places[slug].summary}</p>}</div>

@@ -38,7 +38,7 @@ export type SecondaryContent = {
 // dates, destinations, pricing, inclusions or detail routes can be introduced.
 // BUSINESS_FACT_REQUIRED: confirm venues, addresses, directions, parking, what to
 // bring and weather notes before populating optional details. Omitted data is not rendered.
-// Existing business material names these four areas; no photograph is attributed
+// Existing business material names these three areas; no photograph is attributed
 // to a specific venue or town without confirmation.
 export const secondaryContent: Record<Locale, SecondaryContent> = {
   en: {
@@ -193,7 +193,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     ],
     "place": {
       "title": "A relationship with place.",
-      "body": "Puerto Rico is part of Wandering Luna’s context: the places where practice happens and the people who gather there. The community connects through offerings associated with Luquillo, Palmas del Mar, Río Grande and Naguabo. Explore the areas to find your way into the practice."
+      "body": "In Luquillo, grounding can start with something as simple as feeling the sand shift under your feet. Nicole invites you to bring that same attention to the ground, the air and the people around you in Palmas del Mar and Naguabo."
     }
   },
   "contact": {
@@ -212,7 +212,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     "topics": [
       {
         "title": "Find a practice",
-        "body": (schedulerUrl ? "Explore the schedule and the four practice areas. Review session details and reserve on the schedule page, or ask about practice through Instagram." : "Explore the schedule and the four practice areas. Online reservations are not connected yet; you can ask about practice through Instagram."),
+        "body": (schedulerUrl ? "Explore the schedule and the three practice areas. Review session details and reserve on the schedule page, or ask about practice through Instagram." : "Explore the schedule and the three practice areas. Online reservations are not connected yet; you can ask about practice through Instagram."),
         "path": "schedule",
         "label": "Explore the schedule"
       },
@@ -257,17 +257,17 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     locations: {
       eyebrow: 'Our practice areas', title: 'Practice across Eastern Puerto Rico.',
-      intro: 'Four places to explore, with movement and connection at the center.',
-      seo: { title: 'Yoga Locations in Eastern Puerto Rico | Wandering Luna', description: 'Explore Wandering Luna practice areas in Luquillo, Palmas del Mar, Río Grande and Naguabo. Discover each area and find your way to the schedule.' },
+      intro: 'Three places to explore, with movement and connection at the center.',
+      seo: { title: 'Yoga Locations in Eastern Puerto Rico | Wandering Luna', description: 'Explore Wandering Luna practice areas in Luquillo, Palmas del Mar and Naguabo. Discover each area and find your way to the schedule.' },
       sectionTitle: 'Find your place to practice.', sectionIntro: 'These areas are part of Wandering Luna’s practice community. The exact meeting place will be confirmed with each offering.',
     },
     places: {
       luquillo: {
-        name: 'Luquillo', eyebrow: 'Eastern Puerto Rico · Luquillo', title: 'Yoga in Luquillo, Puerto Rico',
-        intro: 'On Puerto Rico’s northeastern coast, Luquillo is one of the areas connected to Wandering Luna’s practice community.',
-        summary: 'Explore movement, breath and community in the Luquillo area.',
-        seo: { title: 'Yoga in Luquillo, Puerto Rico | Wandering Luna', description: 'Discover Wandering Luna’s yoga practice in the Luquillo area of Puerto Rico. Explore the approach to movement and breath, and visit the schedule for updates.' },
-        practice: { title: 'Make space in Luquillo.', body: (schedulerUrl ? "Wandering Luna’s offerings include practice in the Luquillo area. Visit the schedule to review booking options; check the meeting place and practical details for your chosen session." : 'Wandering Luna’s offerings include practice in the Luquillo area. Visit the schedule to learn how to reserve when booking opens; the meeting place and practical details will accompany each offering.') },
+        name: 'Luquillo', eyebrow: 'Eastern Puerto Rico · Luquillo', title: 'Beach yoga in Luquillo',
+        intro: 'Where El Yunque meets the ocean.',
+        summary: 'Practice yoga on the beach in Luquillo.',
+        seo: { title: 'Beach yoga in Luquillo | Wandering Luna', description: 'Practice beach yoga in Luquillo, Puerto Rico, where El Yunque meets the ocean. Explore the practice and check the Wandering Luna schedule.' },
+        practice: { title: 'Practice yoga on the beach in Luquillo.', body: 'Feel the sand beneath your feet and let the sound of the waves bring you back to your breath. Check the meeting point for your session before you head to the beach.' },
       },
       'palmas-del-mar': {
         name: 'Palmas del Mar', eyebrow: 'Eastern Puerto Rico · Palmas del Mar', title: 'Yoga in Palmas del Mar, Puerto Rico',
@@ -275,13 +275,6 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
         summary: 'Discover Wandering Luna’s practice community in the Palmas del Mar area.',
         seo: { title: 'Yoga in Palmas del Mar, Puerto Rico | Wandering Luna', description: 'Explore yoga with Wandering Luna in the Palmas del Mar area of Humacao, Puerto Rico. Learn about the practice and visit the schedule for booking updates.' },
         practice: { title: 'A pause in Palmas del Mar.', body: 'Wandering Luna has yoga offerings associated with Palmas del Mar. Explore the schedule as you plan a practice; the specific venue and confirmed details will be shared with each offering.' },
-      },
-      'rio-grande': {
-        name: 'Río Grande', eyebrow: 'Eastern Puerto Rico · Río Grande', title: 'Yoga in Río Grande, Puerto Rico',
-        intro: 'Río Grande is part of northeastern Puerto Rico and one of the areas named in Wandering Luna’s gatherings and practice offerings.',
-        summary: 'Explore practice and gatherings connected to the Río Grande area.',
-        seo: { title: 'Yoga in Río Grande, Puerto Rico | Wandering Luna', description: 'Discover Wandering Luna’s practice and gatherings in the Río Grande area of Puerto Rico. Explore movement, presence and community, with schedule updates to come.' },
-        practice: { title: 'Come together in Río Grande.', body: 'Practice and gatherings bring Wandering Luna’s community to the Río Grande area. Visit the schedule for the booking pathway. Dates and meeting places will be confirmed for individual offerings.' },
       },
       naguabo: {
         name: 'Naguabo', eyebrow: 'Eastern Puerto Rico · Naguabo', title: 'Yoga in Naguabo, Puerto Rico',
@@ -452,7 +445,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     ],
     "place": {
       "title": "Una relación con el lugar.",
-      "body": "Puerto Rico forma parte del contexto de Wandering Luna: los lugares donde practicamos y las personas que se reúnen. La comunidad se conecta a través de actividades vinculadas a Luquillo, Palmas del Mar, Río Grande y Naguabo. Explora las áreas para encontrar tu manera de acercarte a la práctica."
+      "body": "En Luquillo, sentir cómo se mueve la arena bajo los pies puede ayudarte a volver al presente. En Palmas del Mar y Naguabo, Nicole te invita a prestar esa misma atención al suelo que te sostiene, al aire y a quienes practican contigo."
     }
   },
   "contact": {
@@ -471,7 +464,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     "topics": [
       {
         "title": "Encontrar una práctica",
-        "body": (schedulerUrl ? "Explora el horario y las cuatro áreas de práctica. Revisa los detalles de cada sesión y reserva desde el horario, o consulta sobre la práctica por Instagram." : "Explora el horario y las cuatro áreas de práctica. Las reservas en línea todavía no están conectadas; puedes consultar sobre la práctica por Instagram."),
+        "body": (schedulerUrl ? "Explora el horario y las tres áreas de práctica. Revisa los detalles de cada sesión y reserva desde el horario, o consulta sobre la práctica por Instagram." : "Explora el horario y las tres áreas de práctica. Las reservas en línea todavía no están conectadas; puedes consultar sobre la práctica por Instagram."),
         "path": "schedule",
         "label": "Explora el horario"
       },
@@ -516,17 +509,17 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     locations: {
       eyebrow: 'Dónde practicamos', title: 'Practica en el este de Puerto Rico.',
-      intro: 'Cuatro lugares para explorar, con el movimiento y la conexión como punto de partida.',
-      seo: { title: 'Lugares para Practicar Yoga en el Este de Puerto Rico | Wandering Luna', description: 'Explora las áreas de práctica de Wandering Luna en Luquillo, Palmas del Mar, Río Grande y Naguabo. Conoce cada área y consulta el horario.' },
+      intro: 'Tres lugares para explorar, con el movimiento y la conexión como punto de partida.',
+      seo: { title: 'Lugares para Practicar Yoga en el Este de Puerto Rico | Wandering Luna', description: 'Explora las áreas de práctica de Wandering Luna en Luquillo, Palmas del Mar y Naguabo. Conoce cada área y consulta el horario.' },
       sectionTitle: 'Encuentra tu lugar para practicar.', sectionIntro: 'Estas áreas forman parte de la comunidad de Wandering Luna. El punto de encuentro se confirmará con cada actividad.',
     },
     places: {
       luquillo: {
-        name: 'Luquillo', eyebrow: 'Este de Puerto Rico · Luquillo', title: 'Yoga en Luquillo, Puerto Rico',
-        intro: 'En la costa noreste de Puerto Rico, Luquillo es una de las áreas que forman parte de la comunidad de práctica de Wandering Luna.',
-        summary: 'Explora el movimiento, la respiración y la comunidad en el área de Luquillo.',
-        seo: { title: 'Yoga en Luquillo, Puerto Rico | Wandering Luna', description: 'Conoce la práctica de yoga de Wandering Luna en el área de Luquillo, Puerto Rico. Explora el movimiento y la respiración, y consulta las novedades del horario.' },
-        practice: { title: 'Haz espacio en Luquillo.', body: (schedulerUrl ? "Wandering Luna ofrece prácticas en el área de Luquillo. Consulta el horario para reservar y revisa el punto de encuentro y los detalles de la sesión que elijas." : 'Wandering Luna ofrece prácticas en el área de Luquillo. Consulta el horario para conocer cómo reservar cuando se habiliten las reservas. Cada actividad incluirá su punto de encuentro y los detalles necesarios.') },
+        name: 'Luquillo', eyebrow: 'Este de Puerto Rico · Luquillo', title: 'Yoga en la playa de Luquillo',
+        intro: 'Donde El Yunque se encuentra con el mar.',
+        summary: 'Practica yoga en la playa de Luquillo.',
+        seo: { title: 'Yoga en la playa de Luquillo | Wandering Luna', description: 'Practica yoga en la playa de Luquillo, Puerto Rico, donde El Yunque se encuentra con el mar. Conoce la práctica y consulta el horario de Wandering Luna.' },
+        practice: { title: 'Practica yoga en la playa de Luquillo.', body: 'Siente la arena bajo los pies y deja que el sonido de las olas te guíe de vuelta a tu respiración. Confirma el punto de encuentro de tu sesión antes de ir a la playa.' },
       },
       'palmas-del-mar': {
         name: 'Palmas del Mar', eyebrow: 'Este de Puerto Rico · Palmas del Mar', title: 'Yoga en Palmas del Mar, Puerto Rico',
@@ -534,13 +527,6 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
         summary: 'Conoce la comunidad de práctica de Wandering Luna en el área de Palmas del Mar.',
         seo: { title: 'Yoga en Palmas del Mar, Puerto Rico | Wandering Luna', description: 'Explora el yoga de Wandering Luna en el área de Palmas del Mar, en Humacao, Puerto Rico. Conoce la práctica y consulta las novedades sobre las reservas.' },
         practice: { title: 'Una pausa en Palmas del Mar.', body: 'Wandering Luna ofrece yoga en el área de Palmas del Mar. Explora el horario para planificar tu práctica. El lugar específico y los detalles confirmados se compartirán con cada actividad.' },
-      },
-      'rio-grande': {
-        name: 'Río Grande', eyebrow: 'Este de Puerto Rico · Río Grande', title: 'Yoga en Río Grande, Puerto Rico',
-        intro: 'Río Grande, en el noreste de Puerto Rico, es una de las áreas vinculadas a las prácticas y los encuentros de Wandering Luna.',
-        summary: 'Explora las prácticas y los encuentros vinculados al área de Río Grande.',
-        seo: { title: 'Yoga en Río Grande, Puerto Rico | Wandering Luna', description: 'Conoce las prácticas y los encuentros de Wandering Luna en el área de Río Grande, Puerto Rico. Explora el movimiento, la presencia y la comunidad.' },
-        practice: { title: 'Nos encontramos en Río Grande.', body: 'Las prácticas y los encuentros reúnen a la comunidad de Wandering Luna en el área de Río Grande. Consulta el horario para conocer cómo reservar. Las fechas y los puntos de encuentro se confirmarán para cada actividad.' },
       },
       naguabo: {
         name: 'Naguabo', eyebrow: 'Este de Puerto Rico · Naguabo', title: 'Yoga en Naguabo, Puerto Rico',
@@ -564,7 +550,6 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
 /** Semantic path only; callers first validate the locale URL via resolveRoute. */
 export function secondaryMetadata(locale: Locale, semanticPath: string): PageSEO | undefined {
   const copy = secondaryContent[locale];
-  if (semanticPath === 'online-classes') return copy.onlineClasses.seo;
   if (semanticPath === 'gatherings' || semanticPath === 'retreats' || semanticPath === 'about' || semanticPath === 'contact') return copy[semanticPath].seo;
   if (semanticPath === 'schedule') return copy.schedule.seo;
   if (semanticPath === 'locations') return copy.locations.seo;

@@ -1,4 +1,4 @@
-import { bookingConfig, schedulerUrl, bookingCopy } from '../lib/acuity.ts';
+import { schedulerUrl, bookingCopy } from '../lib/acuity.ts';
 import assert from 'node:assert/strict';
 import { stat } from 'node:fs/promises';
 import { secondaryMetadata, secondaryContent } from '../lib/secondary-content.ts';
@@ -8,10 +8,10 @@ import { SITE_URL } from '../lib/site-config.ts';
 const sameUrl = (actual, expected) => actual && new URL(actual).href === new URL(expected).href;
 const server = process.env.TEST_BASE_URL || 'http://localhost:3000';
 const pairs = [
-  ['/en', '/es'], ['/en/schedule', '/es/horario'], ['/en/online-classes', '/es/clases-en-linea'],
+  ['/en', '/es'], ['/en/schedule', '/es/horario'],
   ['/en/gatherings', '/es/encuentros'], ['/en/retreats', '/es/retiros'],
   ['/en/about', '/es/acerca'], ['/en/contact', '/es/contacto'], ['/en/locations', '/es/lugares'],
-  ...['luquillo', 'palmas-del-mar', 'rio-grande', 'naguabo'].map((slug) => [`/en/locations/${slug}`, `/es/lugares/${slug}`]),
+  ...['luquillo', 'palmas-del-mar', 'naguabo'].map((slug) => [`/en/locations/${slug}`, `/es/lugares/${slug}`]),
 ];
 const tags = (html, tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>`, 'g'))].map(([raw]) =>
   Object.fromEntries([...raw.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, key, value]) => [key.toLowerCase(), value.replaceAll('&amp;', '&')])));
@@ -64,14 +64,10 @@ for (const pair of pairs) {
       if (semantic === 'contact' || semantic === 'gatherings') assert.ok(tags(html, 'a').some(tag => tag.href === 'https://www.instagram.com/wandering_luna_/'));
       if (semantic === 'retreats') assert.ok(tags(html, 'a').some(tag => tag.href === (locale === 'en' ? '/en/contact' : '/es/contacto')));
     }
-    if (semantic === 'online-classes') {
-      const url = bookingConfig['online-classes'].url;
-      const frames = tags(html, 'iframe');
-      assert.equal(frames.length, 0, path + ' online iframe waits for hydration');
-      if (url) assert.ok(tags(html, 'a').some(tag => tag.href === url), path + ' no-JS recovery link');
-      else assert.ok(html.includes(secondaryContent[locale].onlineClasses.comingTitle));
-      assert.equal(tags(html, 'details').length, 5);
-      assert.ok(tags(html, 'a').some(tag => tag.href === '#online-booking'));
+    assert.doesNotMatch(html, /r[ií]o[ -]grande|online-classes|clases-en-linea|zoom\.us|online classes|clases en línea/i, path);
+    if (semantic === 'locations/luquillo') {
+      assert.match(html, /El Yunque/);
+      assert.match(html, locale === 'en' ? /beach/i : /playa/i);
     }
     if (semantic.startsWith('locations/')) assert.ok(!html.includes('<dl'), path + ' no empty venue details');
     if (semantic === 'schedule') {
@@ -104,6 +100,18 @@ for (const pair of pairs) {
     }
     console.log(`PASS ${path} — 200, lang, switch, canonical, reciprocal hreflang, OG/Twitter, JSON-LD`);
   }
+}
+
+for (const [path, status, destination] of [
+  ['/en/locations/rio-grande', 308, '/en/locations'],
+  ['/es/lugares/rio-grande', 308, '/es/lugares'],
+  ['/online-classes', 307, '/en/schedule'],
+  ['/en/online-classes', 307, '/en/schedule'],
+  ['/es/clases-en-linea', 307, '/es/horario'],
+]) {
+  const { response } = await get(path);
+  assert.equal(response.status, status, path);
+  assert.equal(new URL(response.headers.get('location'), server).pathname, destination, path);
 }
 
 for (const path of [

@@ -19,7 +19,6 @@ export type PracticeCategory = {
 export type SiteContent = {
   languageName: string;
   navigation: {
-    onlineClasses: string;
     schedule: string;
     gatherings: string;
     retreats: string;
@@ -87,30 +86,30 @@ export type SiteContent = {
 export const en: SiteContent = {
   languageName: 'English',
   navigation: {
-    onlineClasses: 'Online Classes', schedule: 'Schedule', gatherings: 'Gatherings', retreats: 'Retreats', locations: 'Locations', about: 'About', contact: 'Contact', book: 'Book a class', menu: 'Open menu', close: 'Close menu',
+    schedule: 'Schedule', gatherings: 'Gatherings', retreats: 'Retreats', locations: 'Locations', about: 'About', contact: 'Contact', book: 'Book a class', menu: 'Open menu', close: 'Close menu',
   },
   home: {
     heroEyebrow: 'Wandering Luna',
     heroTitle: 'Yoga, ritual & connection in Puerto Rico',
-    heroSupport: 'Move, breathe and gather in spaces shaped by ocean, earth and community.',
-    heroDetail: 'Weekly yoga, intentional gatherings and restorative experiences across Puerto Rico\u2019s eastern coast.',
+    heroSupport: 'Rooted in nature. Connected through practice.',
+    heroDetail: 'Weekly yoga and gatherings along the east coast, including beach yoga in Luquillo.',
     heroCta: 'View the Schedule',
     heroCtaSecondary: 'Explore Gatherings',
     heroScroll: 'Scroll to explore',
     practiceEyebrow: 'What we practice',
     practiceTitle: 'Three ways to come back to your body.',
-    practiceIntro: 'Each offering is shaped by place and season \u2014 a way to move, gather and rest along Puerto Rico\u2019s eastern coast.',
+    practiceIntro: 'Feel the ground beneath your feet. Listen to the waves between breaths. These small moments are a way back to the present.',
     scheduleEyebrow: 'Find your next practice',
     scheduleTitle: 'Weekly classes, one simple place to book.',
     scheduleIntro: 'Browse upcoming sessions and reserve your spot. Booking and availability are managed through Acuity Scheduling.',
     schedulePlaceholder: 'The live scheduler will appear here once connected to Acuity.',
     scheduleCta: 'View full schedule',
     locationsEyebrow: 'Practice across the coast',
-    locationsTitle: 'Four places to land.',
+    locationsTitle: 'Three places to practice.',
     locationsIntro: 'Classes and gatherings happen across the eastern shore of Puerto Rico. Each location has its own rhythm.',
     aboutEyebrow: 'Meet Nicole',
     aboutTitle: 'The person behind the practice.',
-    aboutBody: 'Wandering Luna creates space for movement, presence and connection through yoga, intentional gatherings and experiences rooted in the landscapes and communities of Puerto Rico.',
+    aboutBody: 'Nicole brings people together through yoga and intentional gatherings. On the beach in Luquillo, the sound of the waves offers a place to rest your attention.',
     aboutCta: 'Read more',
     gatheringsEyebrow: 'Beyond the mat',
     gatheringsTitle: 'Moon circles, ritual and community.',
@@ -135,9 +134,8 @@ export const en: SiteContent = {
   },
   // BUSINESS_FACT_REQUIRED: exact venues, access, environment and operating details.
   locations: [
-    { slug: 'luquillo', name: 'Luquillo', blurb: 'Yoga and gatherings in Luquillo on the eastern coast of Puerto Rico.' },
+    { slug: 'luquillo', name: 'Luquillo', blurb: 'Beach yoga where El Yunque meets the ocean.' },
     { slug: 'palmas-del-mar', name: 'Palmas del Mar', blurb: 'Yoga and gatherings in Palmas del Mar, Humacao.' },
-    { slug: 'rio-grande', name: 'R\u00edo Grande', blurb: 'Yoga and gatherings in Río Grande, Puerto Rico.' },
     { slug: 'naguabo', name: 'Naguabo', blurb: 'Yoga and gatherings in Naguabo on the eastern coast of Puerto Rico.' },
   ],
   practices: [
@@ -151,30 +149,30 @@ export const en: SiteContent = {
 export const es: SiteContent = {
   languageName: 'Espa\u00f1ol',
   navigation: {
-    onlineClasses: 'Clases en Línea', schedule: 'Horario', gatherings: 'Encuentros', retreats: 'Retiros', locations: 'Lugares', about: 'Sobre Nicole', contact: 'Contacto', book: 'Reserva una clase', menu: 'Abrir men\u00fa', close: 'Cerrar men\u00fa',
+    schedule: 'Horario', gatherings: 'Encuentros', retreats: 'Retiros', locations: 'Lugares', about: 'Sobre Nicole', contact: 'Contacto', book: 'Reserva una clase', menu: 'Abrir men\u00fa', close: 'Cerrar men\u00fa',
   },
   home: {
     heroEyebrow: 'Wandering Luna',
     heroTitle: 'Yoga, ritual y conexi\u00f3n en Puerto Rico',
-    heroSupport: 'Mu\u00e9vete, respira y comparte en espacios inspirados por el mar, la tierra y la comunidad.',
-    heroDetail: 'Yoga semanal, encuentros con intenci\u00f3n y experiencias restaurativas en la costa este de Puerto Rico.',
+    heroSupport: 'Con los pies en la tierra, en conexión con la naturaleza.',
+    heroDetail: 'Yoga semanal y encuentros en la costa este, con prácticas en la playa de Luquillo.',
     heroCta: 'Ver el horario',
     heroCtaSecondary: 'Explorar encuentros',
     heroScroll: 'Desliza para explorar',
     practiceEyebrow: 'Lo que practicamos',
     practiceTitle: 'Tres formas de volver a tu cuerpo.',
-    practiceIntro: 'Cada experiencia se inspira en el lugar y la temporada \u2014 una forma de moverte, encontrarte y descansar en la costa este de Puerto Rico.',
+    practiceIntro: 'Siente la tierra bajo los pies. Escucha las olas entre una respiración y otra. Son pequeños momentos que te traen de vuelta al presente.',
     scheduleEyebrow: 'Encuentra tu pr\u00f3xima pr\u00e1ctica',
     scheduleTitle: 'Clases semanales, un solo lugar para reservar.',
     scheduleIntro: 'Explora las sesiones pr\u00f3ximas y reserva tu espacio. La reserva y la disponibilidad se gestionan a trav\u00e9s de Acuity Scheduling.',
     schedulePlaceholder: 'El calendario en vivo aparecer\u00e1 aqu\u00ed cuando se conecte con Acuity.',
     scheduleCta: 'Ver horario completo',
     locationsEyebrow: 'Practica por la costa',
-    locationsTitle: 'Cuatro lugares para llegar.',
+    locationsTitle: 'Tres lugares para practicar.',
     locationsIntro: 'Las clases y los encuentros se dan por la costa este de Puerto Rico. Cada lugar tiene su propio ritmo.',
     aboutEyebrow: 'Conoce a Nicole',
     aboutTitle: 'La persona detr\u00e1s de la pr\u00e1ctica.',
-    aboutBody: 'Wandering Luna crea espacio para el movimiento, la presencia y la conexi\u00f3n a trav\u00e9s del yoga, encuentros con intenci\u00f3n y experiencias arraigadas en los paisajes y las comunidades de Puerto Rico.',
+    aboutBody: 'Nicole reúne a la comunidad a través del yoga y los encuentros con intención. En la playa de Luquillo, el vaivén de las olas te invita a hacer una pausa y volver a tu respiración.',
     aboutCta: 'Leer m\u00e1s',
     gatheringsEyebrow: 'M\u00e1s all\u00e1 del mat',
     gatheringsTitle: 'C\u00edrculos de luna, ritual y comunidad.',
@@ -199,9 +197,8 @@ export const es: SiteContent = {
   },
   // BUSINESS_FACT_REQUIRED: exact venues, access, environment and operating details.
   locations: [
-    { slug: 'luquillo', name: 'Luquillo', blurb: 'Yoga y encuentros en Luquillo, en la costa este de Puerto Rico.' },
+    { slug: 'luquillo', name: 'Luquillo', blurb: 'Yoga en la playa donde El Yunque se encuentra con el mar.' },
     { slug: 'palmas-del-mar', name: 'Palmas del Mar', blurb: 'Yoga y encuentros en Palmas del Mar, Humacao.' },
-    { slug: 'rio-grande', name: 'R\u00edo Grande', blurb: 'Yoga y encuentros en Río Grande, Puerto Rico.' },
     { slug: 'naguabo', name: 'Naguabo', blurb: 'Yoga y encuentros en Naguabo, en la costa este de Puerto Rico.' },
   ],
   practices: [
