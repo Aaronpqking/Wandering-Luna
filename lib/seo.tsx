@@ -4,8 +4,8 @@ import { secondaryMetadata } from './secondary-content';
 import { SITE_URL, social } from './site-config';
 
 export const metadataByLocale: Record<Locale, Metadata> = {
-  en: { title: 'Yoga in Eastern Puerto Rico | Wandering Luna', description: 'Discover yoga, moon circles, retreats and intentional gatherings with Wandering Luna in Luquillo, Palmas del Mar and Naguabo on Puerto Rico’s east coast.' },
-  es: { title: 'Yoga en el Este de Puerto Rico | Wandering Luna', description: 'Descubre yoga, círculos de luna, retiros y encuentros con Wandering Luna en Luquillo, Palmas del Mar y Naguabo, en el este de Puerto Rico.' },
+  en: { title: 'Yoga, Wellness & Events in Puerto Rico | Wandering Luna', description: 'Find beach yoga in Luquillo, community events and retreats in eastern Puerto Rico. Ask Nicole about Reiki, private yoga or a session for your group.' },
+  es: { title: 'Yoga, bienestar y eventos en Puerto Rico | Wandering Luna', description: 'Descubre yoga en la playa de Luquillo, eventos y retiros en el este de Puerto Rico. Consulta con Nicole sobre Reiki, yoga privado y sesiones para grupos.' },
 };
 
 export function localizedMetadata(locale: Locale, pathname = ''): Metadata {

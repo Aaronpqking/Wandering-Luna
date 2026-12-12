@@ -6,6 +6,7 @@ import { HomeLocations } from '@/components/home/locations';
 import { HomeAbout } from '@/components/home/about';
 import { HomeGatherings } from '@/components/home/gatherings';
 import { HomeRetreats } from '@/components/home/retreats';
+import { Testimonials } from './testimonials';
 import { HomeSocial } from '@/components/home/social';
 import { HomeFinalCta } from '@/components/home/final-cta';
 import { MobileBookBar } from '@/components/mobile-book-bar';
@@ -20,6 +21,7 @@ export function HomePage({ locale, copy }: { locale: Locale; copy: SiteContent }
       <HomeAbout locale={locale} copy={copy} />
       <HomeGatherings locale={locale} copy={copy} />
       <HomeRetreats locale={locale} copy={copy} />
+      <Testimonials locale={locale} />
       <HomeSocial locale={locale} copy={copy} />
       <HomeFinalCta locale={locale} copy={copy} />
       <MobileBookBar locale={locale} copy={copy} />

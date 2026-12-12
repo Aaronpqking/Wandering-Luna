@@ -18,13 +18,20 @@ export function GatheringsPage({ locale }: { locale: Locale }) {
   const { gatherings: page, publicShared } = secondaryContent[locale];
   return <main>
     <PageHero page={page} />
-    <ImageTextSection locale={locale} copy={page.introduction} preload photo="practice-gatherings" caption={publicShared.photoCaption} />
-    <div className="bg-soft-white"><EditorialSection title={page.meaningTitle}><PracticePrinciples items={page.meaning} /></EditorialSection></div>
-    <ImageTextSection locale={locale} copy={page.community} photo="gatherings-night-circle" caption={publicShared.photoCaption} />
-    <div className="bg-soft-white"><EditorialSection title={page.upcoming.title}>
+    <div className="bg-sage/30"><EditorialSection id="upcoming" title={page.upcoming.title}>
       <p className="max-w-2xl text-lg leading-8 text-charcoal/75">{page.upcoming.body}</p>
-      <div className="mt-8 flex flex-wrap gap-4"><InstagramLink locale={locale} /><ScheduleLink locale={locale} /></div>
+      <div className="mt-8 flex flex-wrap items-center gap-5">
+        <InstagramLink locale={locale} />
+        <Link className="inline-flex min-h-11 items-center font-semibold text-forest underline underline-offset-4" href={localizedPath(locale, 'contact')}>{publicShared.contactLabel}</Link>
+      </div>
     </EditorialSection></div>
+    <ImageTextSection locale={locale} copy={page.introduction} photo="practice-gatherings" caption={publicShared.photoCaption}>
+      <ScheduleLink locale={locale} />
+    </ImageTextSection>
+    <div className="bg-soft-white"><EditorialSection title={page.meaningTitle}><PracticePrinciples items={page.meaning} /></EditorialSection></div>
+    <ImageTextSection locale={locale} copy={page.community} photo="gatherings-night-circle" caption={publicShared.photoCaption}>
+      <Link className="inline-flex min-h-11 items-center font-semibold text-forest underline underline-offset-4" href={localizedPath(locale, 'retreats')}>{page.retreatLink}</Link>
+    </ImageTextSection>
   </main>;
 }
 

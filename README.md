@@ -130,3 +130,9 @@ and [Stage 4.3 acceptance report](docs/stage4-3-report.md).
 The site temporarily redirects online class links to Schedule in the corresponding language (307). Online class components and tests remain available for later use. Setting the online scheduler URL alone does not restore the pages. The general Acuity scheduler remains independent.
 
 Old Río Grande links permanently redirect to the localized Locations index (308).
+
+### Events and community reviews
+
+Events uses the existing gatherings/encuentros paths. Update the upcoming announcement in both languages in lib/secondary-content.ts when dates are confirmed. Acuity owns reservations.
+
+The homepage shows fictional layout samples in Vercel Preview and local development while the approved collection is empty. For production, build from source with VERCEL_ENV=production. Never promote a preview artifact containing samples. Add consented direct feedback or review excerpts with approved display names and translations to the approved collection in lib/testimonials.ts. Production omits the section until then.

@@ -40,6 +40,9 @@ export function HomePractice({ locale, copy }: { locale: Locale; copy: SiteConte
             </Link>
           ))}
         </div>
+        <Link href={localizedPath(locale, 'contact')} className="mt-8 inline-flex min-h-12 items-center gap-3 font-semibold text-forest underline underline-offset-4">
+          {h.privateInquiry} <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

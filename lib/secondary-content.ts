@@ -16,7 +16,7 @@ export type OnlineClassesContent = PageIntro & {
 };
 export type SecondaryContent = {
   onlineClasses: OnlineClassesContent;
-  gatherings: PageIntro & { introduction: EditorialCopy; meaningTitle: string; meaning: readonly EditorialCopy[]; community: EditorialCopy; upcoming: EditorialCopy };
+  gatherings: PageIntro & { introduction: EditorialCopy; meaningTitle: string; meaning: readonly EditorialCopy[]; community: EditorialCopy; retreatLink: string; upcoming: EditorialCopy };
   retreats: PageIntro & { introduction: EditorialCopy; philosophy: EditorialCopy; details: EditorialCopy; upcoming: EditorialCopy };
   about: PageIntro & { introduction: EditorialCopy; approachTitle: string; approach: readonly EditorialCopy[]; place: EditorialCopy };
   contact: PageIntro & { reachOut: EditorialCopy; topicsTitle: string; topics: readonly (EditorialCopy & { path: 'schedule' | 'gatherings' | 'retreats'; label: string })[] };
@@ -104,39 +104,40 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "finalCta": "Explore online booking"
 },
 "gatherings": {
-    "eyebrow": "Ritual · Reflection · Community",
-    "title": "Gather beyond the mat.",
-    "intro": "Intentional gatherings shaped by movement, ritual, reflection and community.",
+    "eyebrow": "Eastern Puerto Rico",
+    "title": "Events and gatherings",
+    "intro": "Join us for weekly practice, a moon circle or a special gathering along the coast.",
     "seo": {
-      "title": "Moon Circles & Gatherings in Puerto Rico | Wandering Luna",
-      "description": "Explore Wandering Luna’s approach to moon circles and intentional gatherings in Puerto Rico: shared practice, reflection and community. Follow upcoming announcements."
+      "title": "Community Events & Gatherings in Puerto Rico | Wandering Luna",
+      "description": "Explore weekly yoga, moon circles and community events in eastern Puerto Rico. Find upcoming announcements and share a workshop idea with Nicole."
     },
     "introduction": {
-      "title": "A little space, shared.",
-      "body": "Some moments invite us to come together without rushing on to the next thing. Wandering Luna’s gatherings make room for shared practice, a pause for reflection and the simple experience of being in community."
+      "title": "A place to return to.",
+      "body": "A weekly class can start with a few familiar faces and the sound of the waves. Come for yoga on the beach in Luquillo or explore the other places we practice together."
     },
-    "meaningTitle": "What it means to gather",
+    "meaningTitle": "Ways to gather",
     "meaning": [
       {
-        "title": "Share a practice",
-        "body": "Movement and attention to the breath offer a way to arrive in the moment together. The gathering begins with making space for presence."
+        "title": "Weekly yoga",
+        "body": "Make movement part of your week. Check the schedule and confirm the meeting point for your class."
       },
       {
-        "title": "Pause and reflect",
-        "body": "Ritual can be a simple act of attention: noticing what matters, marking a moment or taking time to listen. There is room for your own meaning."
+        "title": "Moon circles",
+        "body": "A circle brings us together to listen, reflect and mark the passing of another moon."
       },
       {
-        "title": "Make a connection",
-        "body": "Community grows through shared moments. These gatherings invite conversation, reflection and connection beyond the rhythm of a weekly class."
+        "title": "Workshops and collaborations",
+        "body": "Have an idea for a workshop or a gathering in your neighborhood? Tell Nicole who you’d like to bring together."
       }
     ],
+    "retreatLink": "Explore retreats",
     "community": {
-      "title": "Around the circle.",
-      "body": "Moon-circle imagery is part of Wandering Luna’s story of gathering. A circle, a candle, a moment outdoors: familiar details that create a setting for attention and connection, without asking everyone to experience it in the same way."
+      "title": "Time together by the sea.",
+      "body": "On evenings like this one, the light fades, the candles come out and the beach becomes a place to sit together. For a longer pause, explore our retreats."
     },
     "upcoming": {
-      "title": "Upcoming gatherings will be shared here.",
-      "body": "There are no upcoming gatherings announced on this page yet. Follow Wandering Luna on Instagram for news, or reach out with a question. For weekly yoga, explore the schedule."
+      "title": "Upcoming events",
+      "body": "No new event dates have been announced yet. Follow Nicole on Instagram for updates or get in touch to plan a collaboration."
     }
   },
   "retreats": {
@@ -174,7 +175,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "introduction": {
       "title": "A practice with a human center.",
-      "body": "Nicole is the person behind Wandering Luna. Through yoga and intentional gathering, she creates space for movement, presence and connection. Wandering Luna brings these threads together in a practice rooted in the everyday experience of being here, in Puerto Rico."
+      "body": "Nicole brings people together for yoga and community events on Puerto Rico’s east coast. If you’d prefer a quieter setting, ask her about Reiki, one-on-one yoga or a private practice with your group."
     },
     "approachTitle": "The approach",
     "approach": [
@@ -199,14 +200,14 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "contact": {
     "eyebrow": "Questions · Connection · Possibility",
     "title": "Let’s connect.",
-    "intro": "Questions about practice, gatherings, collaborations or future retreats? Reach out and we’ll point you in the right direction.",
+    "intro": "Ask Nicole about Reiki, private yoga, a session for your group or an upcoming event.",
     "seo": {
       "title": "Contact Wandering Luna | Yoga in Eastern Puerto Rico",
-      "description": "Connect with Wandering Luna on Instagram for questions about yoga, gatherings, collaborations and future retreats. Explore the schedule and find the right next step."
+      "description": "Contact Nicole on Instagram about Reiki, private yoga, group sessions, community events, collaborations and future retreats in eastern Puerto Rico."
     },
     "reachOut": {
       "title": "Start a conversation.",
-      "body": "Instagram is the place to reach Wandering Luna directly. Let us know what you are interested in and any questions you have. If you are asking about a practice area, include the area’s name so the conversation starts in the right place."
+      "body": "Send Nicole a message on Instagram with the practice you’re interested in, your preferred dates and where you’d like to meet. For a private group, include how many people would join. Nicole can discuss availability with you."
     },
     "topicsTitle": "What brings you here?",
     "topics": [
@@ -220,7 +221,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
         "title": "Gather or collaborate",
         "body": "Curious about intentional gatherings or an idea you would like to share? Read about the gatherings, then start a conversation on Instagram.",
         "path": "gatherings",
-        "label": "Discover the gatherings"
+        "label": "Explore events and gatherings"
       },
       {
         "title": "Ask about future retreats",
@@ -233,7 +234,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "publicShared": {
     "instagramLabel": "Connect on Instagram",
     "contactLabel": "Get in touch",
-    "photoCaption": "From Wandering Luna’s community. A moment shared, rather than an announcement of an upcoming event.",
+    "photoCaption": "From a past Wandering Luna gathering.",
     "portraitCaption": "Nicole, the person behind Wandering Luna.",
     "retreatCaption": "From the Wandering Luna photo collection. Future retreat settings and details will be announced separately.",
     "channelLabels": {
@@ -356,39 +357,40 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "finalCta": "Explorar reservas en línea"
 },
 "gatherings": {
-    "eyebrow": "Ritual · Reflexión · Comunidad",
-    "title": "Más allá de la práctica, el encuentro.",
-    "intro": "Encuentros con intención, donde el movimiento, el ritual y la reflexión nos reúnen en comunidad.",
+    "eyebrow": "Este de Puerto Rico",
+    "title": "Eventos y encuentros",
+    "intro": "Acompáñanos en la práctica semanal, un círculo de luna o un encuentro especial en la costa.",
     "seo": {
-      "title": "Círculos de Luna y Encuentros en Puerto Rico | Wandering Luna",
-      "description": "Conoce los círculos de luna y encuentros de Wandering Luna en Puerto Rico: práctica compartida, reflexión y comunidad. Entérate de las próximas convocatorias."
+      "title": "Eventos y encuentros en Puerto Rico | Wandering Luna",
+      "description": "Explora el yoga semanal, los círculos de luna y los eventos comunitarios en el este de Puerto Rico. Consulta las novedades y propón un taller con Nicole."
     },
     "introduction": {
-      "title": "Un espacio para compartir.",
-      "body": "Hay momentos que nos invitan a reunirnos sin pensar de inmediato en lo próximo. Los encuentros de Wandering Luna abren espacio para compartir una práctica, hacer una pausa y disfrutar de estar en comunidad."
+      "title": "Un lugar al que volver.",
+      "body": "Una clase semanal puede comenzar con caras conocidas y el sonido de las olas. Ven a practicar yoga en la playa de Luquillo o descubre los otros lugares donde nos reunimos."
     },
-    "meaningTitle": "Lo que significa encontrarnos",
+    "meaningTitle": "Formas de encontrarnos",
     "meaning": [
       {
-        "title": "Compartir la práctica",
-        "body": "El movimiento y la atención a la respiración nos ayudan a llegar juntos al momento presente. El encuentro comienza al hacer espacio para estar aquí."
+        "title": "Yoga semanal",
+        "body": "Haz del movimiento parte de tu semana. Consulta el horario y confirma el punto de encuentro de tu clase."
       },
       {
-        "title": "Hacer una pausa",
-        "body": "Un ritual puede ser un gesto sencillo de atención: reconocer lo que importa, marcar un momento o dedicar tiempo a escuchar. Cada persona puede darle su propio significado."
+        "title": "Círculos de luna",
+        "body": "En el círculo nos damos tiempo para escuchar, reflexionar y compartir el paso de otra luna."
       },
       {
-        "title": "Crear conexión",
-        "body": "La comunidad crece con los momentos compartidos. Estos encuentros invitan a conversar, reflexionar y conectar más allá del ritmo de una clase semanal."
+        "title": "Talleres y colaboraciones",
+        "body": "¿Tienes una idea para un taller o un encuentro en tu comunidad? Cuéntale a Nicole a quiénes te gustaría reunir."
       }
     ],
+    "retreatLink": "Explora los retiros",
     "community": {
-      "title": "En torno al círculo.",
-      "body": "Las imágenes de círculos de luna forman parte de la historia de Wandering Luna. Un círculo, una vela, un momento al aire libre: detalles que acompañan la atención y la conexión, sin esperar que todas las personas vivan lo mismo."
+      "title": "Tiempo en comunidad junto al mar.",
+      "body": "En noches como esta, al caer el sol encendemos las velas y nos sentamos en la arena a compartir. Si buscas una pausa más larga, conoce nuestros retiros."
     },
     "upcoming": {
-      "title": "Los próximos encuentros se compartirán aquí.",
-      "body": "Todavía no hay próximos encuentros anunciados en esta página. Sigue a Wandering Luna en Instagram para conocer las novedades o escribirnos con tus preguntas. Para yoga semanal, explora el horario."
+      "title": "Próximos eventos",
+      "body": "Aún no hay nuevas fechas anunciadas. Sigue a Nicole en Instagram para enterarte o escríbele para proponer una colaboración."
     }
   },
   "retreats": {
@@ -426,7 +428,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "introduction": {
       "title": "Una práctica que nace de la conexión.",
-      "body": "Nicole es la persona detrás de Wandering Luna. A través del yoga y los encuentros con intención, abre espacio para el movimiento, la presencia y la conexión. Wandering Luna une estos elementos en una práctica que parte de la experiencia cotidiana de estar aquí, en Puerto Rico."
+      "body": "Nicole reúne a la gente para practicar yoga y compartir en eventos comunitarios en la costa este de Puerto Rico. Si prefieres un espacio más íntimo, pregúntale por el Reiki, el yoga individual o una práctica privada con tu grupo."
     },
     "approachTitle": "Nuestra manera de practicar",
     "approach": [
@@ -451,14 +453,14 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "contact": {
     "eyebrow": "Preguntas · Conexión · Posibilidades",
     "title": "Conversemos.",
-    "intro": "¿Tienes preguntas sobre la práctica, los encuentros, las colaboraciones o futuros retiros? Escríbenos y te orientamos.",
+    "intro": "Pregúntale a Nicole por el Reiki, el yoga privado, una sesión para tu grupo o los próximos eventos.",
     "seo": {
       "title": "Contacta a Wandering Luna | Yoga en el Este de Puerto Rico",
-      "description": "Conecta con Wandering Luna en Instagram para preguntar sobre yoga, encuentros, colaboraciones y futuros retiros. Explora el horario y encuentra tu próximo paso."
+      "description": "Escríbele a Nicole por Instagram para consultar sobre Reiki, yoga privado, sesiones grupales, eventos, colaboraciones y retiros en el este de Puerto Rico."
     },
     "reachOut": {
       "title": "Comienza la conversación.",
-      "body": "Instagram es el canal para contactar directamente a Wandering Luna. Cuéntanos qué te interesa y qué preguntas tienes. Si consultas sobre un área de práctica, incluye su nombre para ayudarnos a orientarte desde el principio."
+      "body": "Escríbele a Nicole por Instagram. Cuéntale qué práctica te interesa, qué fechas te convienen y dónde te gustaría reunirte. Para una sesión privada en grupo, incluye cuántas personas participarían y consulta la disponibilidad."
     },
     "topicsTitle": "¿Qué te gustaría explorar?",
     "topics": [
@@ -472,7 +474,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
         "title": "Reunirnos o colaborar",
         "body": "¿Te interesan los encuentros con intención o tienes una idea que compartir? Conoce nuestra propuesta y comienza la conversación en Instagram.",
         "path": "gatherings",
-        "label": "Conoce los encuentros"
+        "label": "Explora eventos y encuentros"
       },
       {
         "title": "Preguntar por futuros retiros",
@@ -485,7 +487,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
   "publicShared": {
     "instagramLabel": "Conecta por Instagram",
     "contactLabel": "Escríbenos",
-    "photoCaption": "De la comunidad de Wandering Luna. Un momento compartido, no el anuncio de un próximo evento.",
+    "photoCaption": "De un encuentro anterior de Wandering Luna.",
     "portraitCaption": "Nicole, la persona detrás de Wandering Luna.",
     "retreatCaption": "De la colección de fotos de Wandering Luna. Los lugares y detalles de futuros retiros se anunciarán por separado.",
     "channelLabels": {
