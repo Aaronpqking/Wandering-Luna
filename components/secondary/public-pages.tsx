@@ -1,3 +1,4 @@
+import { UpcomingEvents } from '@/components/upcoming-events';
 import Link from 'next/link';
 import { localizedPath, type Locale } from '@/lib/routes';
 import { secondaryContent, type EditorialCopy, type PublicPageKey } from '@/lib/secondary-content';
@@ -20,6 +21,7 @@ export function GatheringsPage({ locale }: { locale: Locale }) {
     <PageHero page={page} />
     <div className="bg-sage/30"><EditorialSection id="upcoming" title={page.upcoming.title}>
       <p className="max-w-2xl text-lg leading-8 text-charcoal/75">{page.upcoming.body}</p>
+      <UpcomingEvents locale={locale} />
       <div className="mt-8 flex flex-wrap items-center gap-5">
         <ScheduleLink locale={locale} />
         <InstagramLink locale={locale} />
@@ -89,14 +91,16 @@ function PrivateExperiencesPage({ locale }: { locale: Locale }) {
   return <main>
     <PageHero page={page} />
     {page.services.map((service, index) => (
-      <div key={service.photo} className={index === 1 ? 'bg-sage/30 md:[&_figure]:order-last' : undefined}>
+      <div key={service.photo} className={index % 2 === 1 ? 'bg-sage/30 md:[&_figure]:order-last' : undefined}>
         <ImageTextSection locale={locale} photo={service.photo} copy={service} preload={index === 0}>
+          <p className="mb-4 font-semibold text-forest">{service.rate}</p>
           <Link href={localizedPath(locale, 'contact')} className="inline-flex min-h-12 items-center rounded-full bg-forest px-7 py-4 text-sm font-semibold text-ivory hover:bg-night">
             {service.action}
           </Link>
         </ImageTextSection>
       </div>
     ))}
+    <CTASection locale={locale} copy={page.soundBath} action={{ label: secondaryContent[locale].publicShared.instagramLabel, href: social.instagram.url }} />
   </main>;
 }
 

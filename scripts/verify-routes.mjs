@@ -72,7 +72,9 @@ for (const pair of pairs) {
     }
     if (semantic.startsWith('locations/')) assert.ok(!html.includes('<dl'), path + ' no empty venue details');
     if (semantic === 'private-experiences') {
-      assert.equal(tags(html, 'figcaption').length, 3);
+      assert.equal(tags(html, 'figcaption').length, 4);
+      for (const service of secondaryContent[locale]['private-experiences'].services) assert.ok(html.includes(service.rate));
+      assert.ok(html.includes(secondaryContent[locale]['private-experiences'].soundBath.title));
       assert.equal(tags(html, 'iframe').length, 0);
       assert.ok(html.includes(locale === 'en' ? 'bachelorette party' : 'despedida de soltera'));
     }

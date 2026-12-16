@@ -1,3 +1,4 @@
+import { UpcomingEvents } from '@/components/upcoming-events';
 import { schedulerUrl, bookingCopy } from '@/lib/acuity';
 import type { Locale, SiteContent } from '@/lib/content';
 import { localizedPath } from '@/lib/routes';
@@ -11,6 +12,7 @@ export function HomeSchedule({ locale, copy }: { locale: Locale; copy: SiteConte
       <div className="mx-auto max-w-7xl">
         <SectionHeader eyebrow={h.scheduleEyebrow} title={h.scheduleTitle} />
         <p className="mt-5 max-w-xl text-base leading-7 text-charcoal/65">{schedulerUrl ? bookingCopy[locale].intro : h.scheduleIntro}</p>
+        <UpcomingEvents locale={locale} />
         <div className="mt-12">
           <AcuityScheduler
             placeholder={schedulerUrl ? bookingCopy[locale].title : h.schedulePlaceholder}

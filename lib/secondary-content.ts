@@ -16,7 +16,8 @@ export type OnlineClassesContent = PageIntro & {
 };
 export type SecondaryContent = {
   'private-experiences': PageIntro & {
-    services: readonly (EditorialCopy & { photo: 'flower-cups' | 'seated' | 'beach-class'; action: string })[];
+    soundBath: EditorialCopy;
+    services: readonly (EditorialCopy & { photo: 'flower-cups' | 'seated' | 'beach-class' | 'social-group'; action: string; rate: string })[];
   };
   onlineClasses: OnlineClassesContent;
   gatherings: PageIntro & { introduction: EditorialCopy; meaningTitle: string; meaning: readonly EditorialCopy[]; community: EditorialCopy; retreatLink: string; upcoming: EditorialCopy };
@@ -109,15 +110,33 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
 'private-experiences': {
     eyebrow: 'Eastern Puerto Rico',
     title: 'Private experiences',
-    intro: 'Take time for yourself with Reiki or one-on-one yoga, or plan a private yoga session for your group.',
+    intro: 'Choose Reiki, individual yoga or a practice for two or more. Contact Nicole directly to agree on a date and place.',
     seo: {
       title: 'Private Yoga, Group Sessions & Reiki in Puerto Rico | Wandering Luna',
-      description: 'Ask Nicole about Reiki, one-on-one yoga and private group yoga for bachelorette parties and trips with friends in eastern Puerto Rico.',
+      description: 'Arrange Reiki at home or on the beach with Nicole. Explore individual, couples and private group yoga in eastern Puerto Rico.',
     },
+    soundBath: { title: 'Sound baths · Coming soon', body: 'Settle in and listen as the sounds rise and fade. Follow Nicole on Instagram for news of the first standalone sessions.' },
     services: [
-      { photo: 'flower-cups', title: 'Reiki', body: 'Looking for a quiet moment in a busy week? Ask Nicole what a Reiki session involves and share what would help you feel comfortable.', action: 'Ask about Reiki' },
-      { photo: 'seated', title: 'One-on-one yoga', body: 'Maybe you’re new to yoga, or there’s a pose you’d like to explore at your own pace. Tell Nicole where you’d like to begin.', action: 'Ask about private yoga' },
-      { photo: 'beach-class', title: 'Yoga for your group', body: 'Planning a bachelorette party, a girls’ trip or a family celebration? Bring everyone together for a private practice. Send Nicole your dates, group size and preferred location to discuss availability and pricing.', action: 'Plan a group session' },
+      {
+        photo: 'flower-cups', title: 'Reiki', rate: '$90 · 75 minutes',
+        body: 'Nicole comes to you, at home, on the beach or in another outdoor space you choose together. Take time to slow down and feel grounded as Nicole focuses on the seven chakras, from root to crown.',
+        action: 'Arrange Reiki with Nicole',
+      },
+      {
+        photo: 'social-group', title: 'Couples yoga', rate: '$111 per couple',
+        body: 'Spend time together away from the usual routine. Nicole shapes the practice around both of you, with room to move, breathe and rest at your own pace.',
+        action: 'Plan a session for two',
+      },
+      {
+        photo: 'seated', title: 'One-on-one yoga', rate: 'Ask Nicole for pricing',
+        body: 'Maybe you’re new to yoga, or there’s a pose you’d like to explore at your own pace. Tell Nicole where you’d like to begin.',
+        action: 'Ask about private yoga',
+      },
+      {
+        photo: 'beach-class', title: 'Yoga for your group', rate: 'Custom quote based on group size and travel distance',
+        body: 'Bring friends together for a bachelorette party, birthday or family gathering, or make time for yoga at a wellness retreat or team event. Nicole adapts the class to your group’s interests and experience. Beginners are welcome. Choose Spanish or a bilingual class. Send Nicole your dates, location and headcount for a quote.',
+        action: 'Request a group quote',
+      },
     ],
   },
   "gatherings": {
@@ -134,7 +153,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "meaningTitle": "Ways to gather",
     "meaning": [
-      { title: 'Yoga & Paddle', body: 'Take your practice from the mat to the water with yoga and paddling.' },
+      { title: 'Yoga & Paddle', body: 'Enjoy gentle yoga on land and a guided paddleboard tour on the water.' },
       { title: 'Fill Your Own Cup', body: 'Set aside time for yourself in the company of others. Check the schedule for the theme of the next gathering.' },
       { title: 'Vision Board & Journaling', body: 'What would you like to make room for? Explore your ideas in writing and collect images for a vision board.' },
       {
@@ -376,15 +395,33 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
 'private-experiences': {
     eyebrow: 'Este de Puerto Rico',
     title: 'Experiencias privadas',
-    intro: 'Dedícate un rato con una sesión de Reiki o yoga individual, o planifica una clase privada para tu grupo.',
+    intro: 'Elige Reiki o yoga individual, en pareja o en grupo. Escríbele directamente a Nicole para acordar la fecha y el lugar.',
     seo: {
       title: 'Yoga privado, clases para grupos y Reiki en Puerto Rico | Wandering Luna',
-      description: 'Consulta con Nicole sobre Reiki, yoga individual y clases privadas para despedidas de soltera y viajes de amigas en el este de Puerto Rico.',
+      description: 'Coordina con Nicole una sesión de Reiki en casa o en la playa. Descubre el yoga individual, en pareja y en grupo en el este de Puerto Rico.',
     },
+    soundBath: { title: 'Baños de sonido · Próximamente', body: 'Ponte a gusto y escucha cómo los sonidos crecen y se desvanecen. Sigue a Nicole en Instagram para conocer las fechas de los primeros baños de sonido como sesiones independientes.' },
     services: [
-      { photo: 'flower-cups', title: 'Reiki', body: '¿Buscas un momento de calma en una semana ajetreada? Pregúntale a Nicole cómo es una sesión de Reiki y cuéntale qué necesitas para sentirte a gusto.', action: 'Consultar sobre Reiki' },
-      { photo: 'seated', title: 'Yoga individual', body: 'Quizás sea tu primera vez en el mat o quieras explorar una postura a tu ritmo. Cuéntale a Nicole por dónde te gustaría empezar.', action: 'Consultar sobre yoga privado' },
-      { photo: 'beach-class', title: 'Yoga para tu grupo', body: '¿Organizas una despedida de soltera, un viaje de amigas o una celebración familiar? Compartan una práctica privada. Escríbele a Nicole con las fechas, el número de personas y el lugar que prefieren para consultar disponibilidad y precios.', action: 'Planificar una sesión en grupo' },
+      {
+        photo: 'flower-cups', title: 'Reiki', rate: '$90 · 75 minutos',
+        body: 'Nicole va a tu casa, a la playa o a otro lugar al aire libre que elijan en conjunto. Tómate un momento para bajar el ritmo y volver a tu centro mientras Nicole enfoca la práctica en los siete chakras, desde la raíz hasta la corona.',
+        action: 'Coordinar Reiki con Nicole',
+      },
+      {
+        photo: 'social-group', title: 'Yoga en pareja', rate: '$111 por pareja',
+        body: 'Salgan de la rutina y dedíquense un rato. Nicole adapta la práctica a las necesidades de ambos para que puedan moverse, respirar y descansar a su ritmo.',
+        action: 'Planificar una sesión para dos',
+      },
+      {
+        photo: 'seated', title: 'Yoga individual', rate: 'Consulta el precio con Nicole',
+        body: 'Quizás sea tu primera vez en el mat o quieras explorar una postura a tu ritmo. Cuéntale a Nicole por dónde te gustaría empezar.',
+        action: 'Consultar sobre yoga privado',
+      },
+      {
+        photo: 'beach-class', title: 'Yoga para tu grupo', rate: 'Precio según el tamaño del grupo y la distancia del viaje',
+        body: '¿Organizas una despedida de soltera, un cumpleaños o una reunión familiar? También puedes incluir yoga en un retiro de bienestar o una actividad de equipo. Nicole adapta la clase al grupo. No hace falta experiencia previa. Elige una clase en español o bilingüe. Para una cotización, envíale las fechas, el lugar y el número de personas.',
+        action: 'Solicitar una cotización',
+      },
     ],
   },
   "gatherings": {
@@ -401,7 +438,7 @@ export const secondaryContent: Record<Locale, SecondaryContent> = {
     },
     "meaningTitle": "Formas de encontrarnos",
     "meaning": [
-      { title: 'Yoga & Paddle', body: 'Del mat al agua. Combina una práctica de yoga con un rato de remo.' },
+      { title: 'Yoga & Paddle', body: 'Combina yoga suave en tierra con un recorrido guiado en tabla de remo.' },
       { title: 'Fill Your Own Cup', body: 'Regálate un rato para ti en compañía de otras personas. Consulta el horario para conocer el tema del próximo encuentro.' },
       { title: 'Vision board y escritura', body: '¿A qué te gustaría dedicarle más tiempo? Escribe tus ideas y reúne imágenes para crear un tablero de sueños.' },
       {
